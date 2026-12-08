@@ -1,6 +1,6 @@
 
-import { useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Play } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Maximize2, Play, X } from "lucide-react";
 
 function getEmbedUrl(url) {
   if (!url) return null;
@@ -99,8 +99,49 @@ export default function ProjectGallery({
   const dragRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+  const dialogRef = useRef(null);
+  const justDraggedRef = useRef(false);
+
+  // Only images open in the full-size viewer.
+  const imageIndexes = items
+    .map((item, index) => (item.type === "image" ? index : null))
+    .filter((index) => index !== null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (lightboxIndex !== null && !dialog.open) {
+      dialog.showModal();
+      document.body.style.overflow = "hidden";
+    }
+
+    if (lightboxIndex === null && dialog.open) {
+      dialog.close();
+    }
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [lightboxIndex]);
 
   if (!items.length) return null;
+
+  function openLightbox(index) {
+    // A mouse drag ends with a click; don't treat that as "open".
+    if (justDraggedRef.current) return;
+    setLightboxIndex(index);
+  }
+
+  function stepLightbox(direction) {
+    const position = imageIndexes.indexOf(lightboxIndex);
+    const next = imageIndexes[position + direction];
+    if (next !== undefined) setLightboxIndex(next);
+  }
+
+  const lightboxItem = lightboxIndex !== null ? items[lightboxIndex] : null;
+  const lightboxPosition = imageIndexes.indexOf(lightboxIndex);
 
   // Click-and-drag scrolling for mouse users. Touch and trackpads
   // already scroll the track natively, so they are left alone.
@@ -109,6 +150,7 @@ export default function ProjectGallery({
     if (event.target.closest("video, iframe")) return;
 
     const track = trackRef.current;
+    justDraggedRef.current = false;
     dragRef.current = {
       startX: event.clientX,
       startScroll: track.scrollLeft,
@@ -140,6 +182,7 @@ export default function ProjectGallery({
 
     trackRef.current.releasePointerCapture?.(event.pointerId);
     setIsDragging(false);
+    justDraggedRef.current = true;
     // Settle on the nearest slide once the drag ends.
     goTo(nearestIndex());
   }
@@ -257,7 +300,22 @@ export default function ProjectGallery({
         {items.map((item, index) => (
           <figure className="project-gallery-slide" key={`${item.src ?? item.type}-${index}`}>
             <div className={`project-gallery-frame ${isVideoLike(item) ? "is-video" : ""}`}>
-              <GalleryMedia item={item} />
+              {item.type === "image" ? (
+                <button
+                  type="button"
+                  className="project-gallery-zoom"
+                  onClick={() => openLightbox(index)}
+                  aria-label={`View full size: ${item.caption || item.alt || "image"}`}
+                >
+                  <GalleryMedia item={item} />
+                  <span className="project-gallery-media-label is-zoom">
+                    <Maximize2 size={12} />
+                    VIEW
+                  </span>
+                </button>
+              ) : (
+                <GalleryMedia item={item} />
+              )}
 
               {isVideoLike(item) && (
                 <span className="project-gallery-media-label">
@@ -291,6 +349,77 @@ export default function ProjectGallery({
         ))}
       </div>
       )}
+
+      <dialog
+        ref={dialogRef}
+        className="project-lightbox"
+        aria-label={lightboxItem?.caption || "Image viewer"}
+        onClose={() => setLightboxIndex(null)}
+        onClick={(event) => {
+          // Clicking the dark backdrop closes the viewer.
+          if (event.target === event.currentTarget) setLightboxIndex(null);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowRight") stepLightbox(1);
+          if (event.key === "ArrowLeft") stepLightbox(-1);
+        }}
+      >
+        {lightboxItem && (
+          <div className="project-lightbox-inner">
+            <div className="project-lightbox-bar">
+              <span className="project-gallery-counter">
+                {String(lightboxPosition + 1).padStart(2, "0")}
+                <span> / </span>
+                {String(imageIndexes.length).padStart(2, "0")}
+              </span>
+
+              <div className="project-gallery-controls">
+                {imageIndexes.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      className="project-gallery-arrow"
+                      onClick={() => stepLightbox(-1)}
+                      disabled={lightboxPosition === 0}
+                      aria-label="Previous image"
+                    >
+                      <ArrowLeft size={17} />
+                    </button>
+                    <button
+                      type="button"
+                      className="project-gallery-arrow"
+                      onClick={() => stepLightbox(1)}
+                      disabled={lightboxPosition === imageIndexes.length - 1}
+                      aria-label="Next image"
+                    >
+                      <ArrowRight size={17} />
+                    </button>
+                  </>
+                )}
+                <button
+                  type="button"
+                  className="project-gallery-arrow"
+                  onClick={() => setLightboxIndex(null)}
+                  aria-label="Close image viewer"
+                  autoFocus
+                >
+                  <X size={17} />
+                </button>
+              </div>
+            </div>
+
+            <img
+              className="project-lightbox-image"
+              src={lightboxItem.src}
+              alt={lightboxItem.alt || lightboxItem.caption || "Project image"}
+            />
+
+            {lightboxItem.caption && (
+              <p className="project-lightbox-caption">{lightboxItem.caption}</p>
+            )}
+          </div>
+        )}
+      </dialog>
     </section>
   );
 }

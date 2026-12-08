@@ -1,6 +1,8 @@
 
 import { ArrowDownToLine } from "lucide-react";
 import useDocumentTitle from "../hooks/useDocumentTitle.js";
+import { pages } from "../data/pages.js";
+import { site } from "../data/site.js";
 
 const experience = [
   {
@@ -141,7 +143,7 @@ function SectionHeading({ index, label, title }) {
 }
 
 export default function About() {
-  useDocumentTitle("About");
+  useDocumentTitle(pages.about.title, pages.about.description);
 
   return (
     <main className="about-page">
@@ -292,7 +294,7 @@ export default function About() {
 
           <a
             className="arrow-link"
-            href="https://drive.google.com/file/d/1MYwUPEeLQr-YFtUCCiOd1XbygoSwOJdK/view?usp=drive_link"
+            href={site.resume}
             target="_blank"
             rel="noopener noreferrer"
           >

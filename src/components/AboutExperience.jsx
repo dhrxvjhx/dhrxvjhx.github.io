@@ -23,7 +23,7 @@ const experience = [
   },
   {
     number: "03",
-    organization: "Aaruush · SRM",
+    organization: "Aaruush, SRM",
     role: "Joint Secretary",
     type: "LEADERSHIP",
     period: "2026 — PRESENT",

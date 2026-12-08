@@ -1,12 +1,14 @@
 
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { site } from "../data/site.js";
 
 
 const links = [
   { label: "Work", href: "/work", type: "route" },
   { label: "About", href: "/about", type: "route" },
+  { label: "Résumé", href: site.resume, type: "external" },
   // The contact footer is on every page, so this scrolls in place.
   { label: "Contact", href: "#contact", type: "anchor" },
 ];
@@ -54,6 +56,17 @@ export default function Navbar() {
               >
                 {link.label}
               </Link>
+            ) : link.type === "external" ? (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                onClick={closeMenu}
+              >
+                {link.label}
+                <ArrowUpRight size={12} aria-hidden="true" />
+              </a>
             ) : (
               <a
                 key={link.label}

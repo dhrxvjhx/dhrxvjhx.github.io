@@ -1,5 +1,6 @@
 
-import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, FileText, Github, Linkedin, Mail } from "lucide-react";
+import { site } from "../data/site.js";
 
 export default function Footer() {
   return (
@@ -16,10 +17,7 @@ export default function Footer() {
             </h2>
           </div>
 
-          <a
-            href="mailto:dhruv.jha13217@gmail.com"
-            className="footer-contact"
-          >
+          <a href={`mailto:${site.email}`} className="footer-contact">
             Get in touch
             <ArrowUpRight size={17} />
           </a>
@@ -32,7 +30,7 @@ export default function Footer() {
 
           <div className="footer-socials">
             <a
-              href="https://github.com/dhrxvjhx"
+              href={site.github}
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
@@ -41,7 +39,7 @@ export default function Footer() {
             </a>
 
             <a
-              href="https://www.linkedin.com/in/dhruv-jha"
+              href={site.linkedin}
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
@@ -49,11 +47,17 @@ export default function Footer() {
               <Linkedin size={17} />
             </a>
 
-            <a
-              href="mailto:dhruv.jha13217@gmail.com"
-              aria-label="Email"
-            >
+            <a href={`mailto:${site.email}`} aria-label="Email">
               <Mail size={17} />
+            </a>
+
+            <a
+              href={site.resume}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Résumé"
+            >
+              <FileText size={17} />
             </a>
           </div>
 

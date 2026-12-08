@@ -2,7 +2,9 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { projects } from "../data/projects";
 import ProjectGallery from "../components/ProjectGallery.jsx";
+import { ProjectArtwork } from "../components/ProjectCard.jsx";
 import useDocumentTitle from "../hooks/useDocumentTitle.js";
+import NotFound from "./NotFound.jsx";
 
 function CaseStudySection({ section }) {
   return (
@@ -56,15 +58,13 @@ export default function ProjectDetail() {
     (item) => item.number === String(id).padStart(2, "0")
   );
 
-  useDocumentTitle(project ? project.title : "Project not found");
+  useDocumentTitle(
+    project ? project.title : "Page not found",
+    project ? project.summary ?? project.description : undefined
+  );
 
   if (!project) {
-    return (
-      <main className="container section">
-        <h1 className="serif">Project not found.</h1>
-        <Link to="/work">Back to selected work</Link>
-      </main>
-    );
+    return <NotFound title="There's no project at this address." />;
   }
 
   const currentIndex = projects.findIndex(
@@ -74,10 +74,8 @@ export default function ProjectDetail() {
   const previousProject =
     currentIndex > 0 ? projects[currentIndex - 1] : null;
 
-  const nextProject =
-    currentIndex < projects.length - 1
-      ? projects[currentIndex + 1]
-      : null;
+  // The last project loops back to the first, so there's always a next one.
+  const nextProject = projects[(currentIndex + 1) % projects.length];
 
   const caseStudy = project.caseStudy ?? [];
 
@@ -228,29 +226,44 @@ export default function ProjectDetail() {
           <p className="project-case-note">{project.note}</p>
         )}
 
-        {/* Project navigation */}
-        <div className="project-detail-next">
-          <span className="section-label">Continue exploring</span>
+        {/* Next project */}
+        <nav className="project-next" aria-label="More projects">
+          <span className="section-label">Next project</span>
 
-          {previousProject && (
-            <Link to={previousProject.href}>
-              <ArrowLeft size={16} />
-              Previous: {previousProject.title}
-            </Link>
-          )}
+          <Link className="project-next-card" to={nextProject.href}>
+            <div className="project-next-art">
+              <ProjectArtwork project={nextProject} />
+            </div>
 
-          {nextProject && (
-            <Link to={nextProject.href}>
-              Next: {nextProject.title}
+            <div className="project-next-copy">
+              <span className="eyebrow">
+                {nextProject.number} / {nextProject.category}
+              </span>
+              <h2 className="project-next-title serif">
+                {nextProject.title}
+              </h2>
+              <p>{nextProject.description}</p>
+              <span className="project-next-cta">
+                View project
+                <ArrowUpRight size={16} />
+              </span>
+            </div>
+          </Link>
+
+          <div className="project-next-links">
+            {previousProject && (
+              <Link to={previousProject.href}>
+                <ArrowLeft size={16} />
+                Previous: {previousProject.title}
+              </Link>
+            )}
+
+            <Link to="/work">
+              Browse all projects
               <ArrowUpRight size={16} />
             </Link>
-          )}
-
-          <Link to="/work">
-            Browse all projects
-            <ArrowUpRight size={16} />
-          </Link>
-        </div>
+          </div>
+        </nav>
       </section>
     </main>
   );

@@ -1,5 +1,6 @@
 
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function Hero() {
   return (
@@ -31,12 +32,12 @@ export default function Hero() {
               what makes them useful.
             </p>
 
-            <a href="#work" className="hero-cta">
-              <span>Explore me</span>
+            <Link to="/work" className="hero-cta">
+              <span>See my work</span>
               <span className="cta-icon">
                 <ArrowUpRight size={17} />
               </span>
-            </a>
+            </Link>
           </div>
         </div>
 

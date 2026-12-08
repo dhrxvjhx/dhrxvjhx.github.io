@@ -13,6 +13,7 @@
 //                 stats?: [{ value, label }] }]
 //   stack      [{ group, items: string[] }]
 //   note       Small print at the end (status, credits)
+//   featured   1, 2 or 3 to show the project on the homepage, in that order
 //
 // Every claim here must come from the project itself or be confirmed
 // by Dhruv. Do not add results or metrics that can't be backed up.
@@ -20,6 +21,7 @@
 export const projects = [
   {
     number: "01",
+    featured: 2, // position in the homepage "Selected work" strip
     title: "ReValue",
     category: "SOFTWARE ENGINEERING",
     discipline: "web-development",
@@ -226,6 +228,7 @@ export const projects = [
 
   {
     number: "03",
+    featured: 3, // position in the homepage "Selected work" strip
     title: "Wildfire Intelligence",
     category: "GEO-SPATIAL RESEARCH",
     discipline: "ai-research",
@@ -425,6 +428,7 @@ export const projects = [
 
   {
     number: "05",
+    featured: 1, // position in the homepage "Selected work" strip
     title: "ClaimShield",
     category: "PRODUCT ENGINEERING",
     discipline: "web-development",
