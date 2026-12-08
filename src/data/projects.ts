@@ -539,4 +539,102 @@ export const projects = [
 
     note: "Payments in the demo use a mock payment gateway.",
   },
+
+  {
+    number: "06",
+    title: "Snap Lenses",
+    category: "AUGMENTED REALITY",
+    discipline: "immersive-experiments",
+    disciplines: ["immersive-experiments"],
+    year: "2020",
+    description:
+      "A set of published AR lenses for Snapchat, from face-tracked character games to colour-graded camera filters.",
+    summary:
+      "Augmented reality lenses built in Lens Studio and published on Snapchat: face-tracked games that pick a character above your head, campaign lenses, photo frames and a range of colour-graded camera filters.",
+    tags: ["Lens Studio", "AR", "Face Tracking"],
+    tone: "rose",
+    type: "lens",
+    href: "/work/6",
+
+    links: [
+      { label: "Try the lenses", href: "https://www.snapchat.com/@dhrxvjhx" },
+    ],
+
+    facts: [
+      { label: "Platform", value: "Snapchat" },
+      { label: "Tool", value: "Lens Studio" },
+      { label: "Published", value: "14 public lenses" },
+      { label: "Creating since", value: "2020" },
+    ],
+
+    // Snapcodes for all 14 lenses. Open a sheet full size and scan a code
+    // with Snapchat to try that lens.
+    gallery: [
+      {
+        type: "image",
+        src: "/projects/snap-lenses/games-and-campaigns.webp",
+        alt: "Snapcodes for four lenses: Which Riverdale, Gossip Girl Which, #ChooseToChallenge and Frame Your Pic",
+        caption: "Games and campaigns — scan a code with Snapchat to try it",
+      },
+      {
+        type: "image",
+        src: "/projects/snap-lenses/camera-filters-1.webp",
+        alt: "Snapcodes for five camera filters: 2000s Aesthetic, Urban, Berlin, Lightleak I and Sassy",
+        caption: "Camera filters, part one",
+      },
+      {
+        type: "image",
+        src: "/projects/snap-lenses/camera-filters-2.webp",
+        alt: "Snapcodes for five camera filters: Moody Black, Orange N Teal, Chroma, Cherry and CC BW",
+        caption: "Camera filters, part two",
+      },
+    ],
+
+    caseStudy: [
+      {
+        label: "Context",
+        title: "Where the immersive work started.",
+        body: [
+          "Long before the VR work, augmented reality started on a phone camera. Since 2020 I've been designing and publishing lenses for Snapchat in Lens Studio, and filters for Instagram.",
+          "Lenses are a tight design brief: they have to read instantly on a small screen, react to a face or scene in real time, and be fun enough that people share what they captured.",
+        ],
+      },
+      {
+        label: "The lenses",
+        title: "Four kinds of lens.",
+        points: [
+          {
+            title: "Face-tracked games",
+            text: "\"Which character are you?\" randomisers, such as Which Riverdale and Gossip Girl Which, that track the face and land on a result above the user's head.",
+          },
+          {
+            title: "Campaign lenses",
+            text: "#ChooseToChallenge, built around the International Women's Day theme of the same name.",
+          },
+          {
+            title: "Photo lenses",
+            text: "Frame Your Pic, which turns a capture into a framed photo layout.",
+          },
+          {
+            title: "Camera filters",
+            text: "Colour-graded looks for everyday captures: 2000s Aesthetic, Urban, Berlin, Lightleak I, Sassy, Moody Black, Orange N Teal, Chroma, Cherry and CC BW.",
+          },
+        ],
+      },
+      {
+        label: "Craft",
+        title: "Small canvas, real time.",
+        body: [
+          "Every lens runs live on the camera feed, so each one balances how it looks against how smoothly it runs on a phone. The filters are mostly about colour: building a consistent grade that flatters faces and scenes in very different lighting.",
+          "The same instincts carried into Fear Therapy: designing for what a person sees in the moment, and responding to them in real time.",
+        ],
+      },
+    ],
+
+    stack: [
+      { group: "Tools", items: ["Lens Studio"] },
+      { group: "Techniques", items: ["Face tracking", "Colour grading", "Real-time effects"] },
+      { group: "Platforms", items: ["Snapchat", "Instagram"] },
+    ],
+  },
 ];

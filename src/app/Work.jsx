@@ -40,6 +40,9 @@ function ProjectCard({ project, index }) {
   );
 }
 
+const years = projects.map((project) => Number.parseInt(project.year, 10));
+const yearRange = `${Math.min(...years)}—${Math.max(...years)}`;
+
 function filterFromHash(hash) {
   const slug = decodeURIComponent(hash.replace(/^#/, ""));
   return disciplineSlugMap[slug] ?? "all";
@@ -92,7 +95,7 @@ export default function Work() {
               <span className="section-label">
                 A selection of things made
               </span>
-              <span className="eyebrow">INDEX / 2025—2026</span>
+              <span className="eyebrow">INDEX / {yearRange}</span>
             </div>
 
             <h1 className="work-page-title serif">

@@ -52,6 +52,22 @@ export function ProjectArtwork({ project }) {
         </div>
       )}
 
+      {project.type === "lens" && (
+        <div className="lens-art">
+          <span className="lens-corner is-tl" />
+          <span className="lens-corner is-tr" />
+          <span className="lens-corner is-bl" />
+          <span className="lens-corner is-br" />
+          <span className="lens-face" />
+          {[
+            [38, 42], [62, 42], [50, 55], [42, 68], [58, 68], [50, 30], [30, 55], [70, 55],
+          ].map(([x, y]) => (
+            <i key={`${x}-${y}`} style={{ left: `${x}%`, top: `${y}%` }} />
+          ))}
+          <span className="lens-label">FACE TRACKING / LIVE</span>
+        </div>
+      )}
+
       {project.type === "trigger" && (
         <div className="trigger-art">
           <span className="trigger-label">RAINFALL / MM·HR</span>
