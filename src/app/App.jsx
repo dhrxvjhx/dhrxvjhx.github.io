@@ -10,6 +10,7 @@ import Footer from "../components/Footer.jsx";
 import About from "./About.jsx";
 import Work from "./Work.jsx";
 import ProjectDetail from "./ProjectDetail.jsx";
+import useDocumentTitle from "../hooks/useDocumentTitle.js";
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -31,6 +32,8 @@ function ScrollManager() {
 }
 
 function Home() {
+  useDocumentTitle();
+
   return (
     <main id="home">
       <Hero />

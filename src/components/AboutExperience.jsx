@@ -19,7 +19,7 @@ const experience = [
     type: "PROFESSIONAL",
     period: "JUN — OCT 2025",
     description:
-      "Contributed to enterprise software development using the MERN stack, with a focus on reliability.",
+      "Built JPoxyMFG, a manufacturing management system that replaced paper records and spreadsheets for a polymers manufacturer.",
   },
   {
     number: "03",

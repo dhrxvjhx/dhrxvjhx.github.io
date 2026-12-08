@@ -36,11 +36,19 @@ function getEmbedUrl(url) {
   return null;
 }
 
+function isVideoLike(item) {
+  return item.type === "video" || item.type === "embed";
+}
+
 function GalleryMedia({ item }) {
-  if (item.type === "video") {
-    const embedUrl = item.provider
-      ? getEmbedUrl(item.src)
-      : getEmbedUrl(item.src);
+  // A ready-made element, e.g. the project's signature artwork.
+  if (item.type === "custom") {
+    return item.content;
+  }
+
+  if (isVideoLike(item)) {
+    // YouTube / Vimeo links become embeds; anything else plays as a local file.
+    const embedUrl = getEmbedUrl(item.src);
 
     if (embedUrl) {
       return (
@@ -81,18 +89,67 @@ function GalleryMedia({ item }) {
   );
 }
 
-export default function ProjectGallery({ items = [], projectTitle = "Project" }) {
+export default function ProjectGallery({
+  items = [],
+  projectTitle = "Project",
+  label = "Inside the project",
+  showTitle = true,
+}) {
   const trackRef = useRef(null);
+  const dragRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
 
   if (!items.length) return null;
 
-  function updateIndex() {
+  // Click-and-drag scrolling for mouse users. Touch and trackpads
+  // already scroll the track natively, so they are left alone.
+  function handlePointerDown(event) {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    if (event.target.closest("video, iframe")) return;
+
     const track = trackRef.current;
-    if (!track) return;
+    dragRef.current = {
+      startX: event.clientX,
+      startScroll: track.scrollLeft,
+      moved: false,
+    };
+  }
+
+  function handlePointerMove(event) {
+    const drag = dragRef.current;
+    if (!drag) return;
+
+    const distance = event.clientX - drag.startX;
+
+    if (!drag.moved && Math.abs(distance) > 4) {
+      drag.moved = true;
+      setIsDragging(true);
+      trackRef.current.setPointerCapture?.(event.pointerId);
+    }
+
+    if (drag.moved) {
+      trackRef.current.scrollLeft = drag.startScroll - distance;
+    }
+  }
+
+  function handlePointerUp(event) {
+    const drag = dragRef.current;
+    dragRef.current = null;
+    if (!drag?.moved) return;
+
+    trackRef.current.releasePointerCapture?.(event.pointerId);
+    setIsDragging(false);
+    // Settle on the nearest slide once the drag ends.
+    goTo(nearestIndex());
+  }
+
+  function nearestIndex() {
+    const track = trackRef.current;
+    if (!track) return 0;
 
     const slides = Array.from(track.children);
-    if (!slides.length) return;
+    if (!slides.length) return 0;
 
     const trackCenter =
       track.getBoundingClientRect().left + track.clientWidth / 2;
@@ -111,7 +168,11 @@ export default function ProjectGallery({ items = [], projectTitle = "Project" })
       }
     });
 
-    setActiveIndex(closestIndex);
+    return closestIndex;
+  }
+
+  function updateIndex() {
+    setActiveIndex(nearestIndex());
   }
 
   function goTo(index) {
@@ -132,17 +193,22 @@ export default function ProjectGallery({ items = [], projectTitle = "Project" })
 
   return (
     <section
-      className="project-gallery container"
+      className={`project-gallery container ${showTitle ? "" : "is-compact"} ${
+        items.length === 1 ? "is-single" : ""
+      }`}
       aria-label={`${projectTitle} media gallery`}
     >
       <div className="project-gallery-heading">
         <div>
-          <span className="section-label">Inside the project</span>
-          <h2 className="project-gallery-title serif">
-            Selected <span>frames.</span>
-          </h2>
+          <span className="section-label">{label}</span>
+          {showTitle && (
+            <h2 className="project-gallery-title serif">
+              Selected <span>frames.</span>
+            </h2>
+          )}
         </div>
 
+        {items.length > 1 && (
         <div className="project-gallery-controls">
           <span className="project-gallery-counter" aria-live="polite">
             {String(activeIndex + 1).padStart(2, "0")}
@@ -170,12 +236,17 @@ export default function ProjectGallery({ items = [], projectTitle = "Project" })
             <ArrowRight size={17} />
           </button>
         </div>
+        )}
       </div>
 
       <div
-        className="project-gallery-track"
+        className={`project-gallery-track ${isDragging ? "is-dragging" : ""}`}
         ref={trackRef}
         onScroll={updateIndex}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
         onKeyDown={(event) => {
           if (event.key === "ArrowRight") goTo(activeIndex + 1);
           if (event.key === "ArrowLeft") goTo(activeIndex - 1);
@@ -184,11 +255,11 @@ export default function ProjectGallery({ items = [], projectTitle = "Project" })
         aria-label="Scrollable project media. Use arrow keys to navigate."
       >
         {items.map((item, index) => (
-          <figure className="project-gallery-slide" key={`${item.src}-${index}`}>
-            <div className={`project-gallery-frame ${item.type === "video" ? "is-video" : ""}`}>
+          <figure className="project-gallery-slide" key={`${item.src ?? item.type}-${index}`}>
+            <div className={`project-gallery-frame ${isVideoLike(item) ? "is-video" : ""}`}>
               <GalleryMedia item={item} />
 
-              {item.type === "video" && (
+              {isVideoLike(item) && (
                 <span className="project-gallery-media-label">
                   <Play size={12} />
                   VIDEO
@@ -206,11 +277,12 @@ export default function ProjectGallery({ items = [], projectTitle = "Project" })
         ))}
       </div>
 
-      <div className="project-gallery-progress" aria-hidden="true">
+      {items.length > 1 && (
+      <div className="project-gallery-progress">
         {items.map((item, index) => (
           <button
             type="button"
-            key={`${item.src}-dot-${index}`}
+            key={`${item.src ?? item.type}-dot-${index}`}
             className={`project-gallery-dot ${index === activeIndex ? "is-active" : ""}`}
             onClick={() => goTo(index)}
             tabIndex={-1}
@@ -218,6 +290,7 @@ export default function ProjectGallery({ items = [], projectTitle = "Project" })
           />
         ))}
       </div>
+      )}
     </section>
   );
 }

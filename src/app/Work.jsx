@@ -3,6 +3,7 @@ import { useLocation, Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { projects } from "../data/projects";
+import useDocumentTitle from "../hooks/useDocumentTitle.js";
 
 const filters = [
   { label: "All work", value: "all" },
@@ -72,6 +73,25 @@ function ProjectArtwork({ project }) {
         </div>
       )}
 
+      {project.type === "trigger" && (
+        <div className="trigger-art">
+          <span className="trigger-label">RAINFALL / MM·HR</span>
+          <div className="trigger-bars">
+            {[18, 26, 22, 38, 54, 71, 63, 41, 29, 20].map((height, index) => (
+              <i
+                key={index}
+                className={height > 45 ? "is-over" : ""}
+                style={{ height: `${height}%` }}
+              />
+            ))}
+          </div>
+          <span className="trigger-threshold">
+            <span>THRESHOLD 45</span>
+          </span>
+          <span className="trigger-caption">TRIGGER → PAYOUT</span>
+        </div>
+      )}
+
       {project.type === "experiments" && (
         <div className="immersive-art">
           <div className="immersive-shape shape-a" />
@@ -126,18 +146,29 @@ function ProjectCard({ project, index }) {
   );
 }
 
+function filterFromHash(hash) {
+  const slug = decodeURIComponent(hash.replace(/^#/, ""));
+  return disciplineSlugMap[slug] ?? "all";
+}
+
 export default function Work() {
+  useDocumentTitle("Work");
+
   const location = useLocation();
-  const [activeFilter, setActiveFilter] = useState("all");
+  const [activeFilter, setActiveFilter] = useState(() =>
+    filterFromHash(location.hash)
+  );
+  const [previousHash, setPreviousHash] = useState(location.hash);
 
-  // Select the correct filter when arriving through a discipline card
-  // or when the URL hash changes.
+  // Select the correct filter when the URL hash changes, e.g. when
+  // arriving through a discipline card on the homepage.
+  if (location.hash !== previousHash) {
+    setPreviousHash(location.hash);
+    setActiveFilter(filterFromHash(location.hash));
+  }
+
+  // Scroll to the project index when arriving with a discipline hash.
   useEffect(() => {
-    const slug = decodeURIComponent(location.hash.replace(/^#/, ""));
-    const matchingFilter = disciplineSlugMap[slug];
-
-    setActiveFilter(matchingFilter ?? "all");
-
     if (location.hash) {
       requestAnimationFrame(() => {
         document.getElementById("project-index")?.scrollIntoView({

@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section className="hero container" id="home">
+    <section className="hero container">
       <div className="hero-topline animate-rise">
         <span className="section-label">
           Engineering, product, and the space between.

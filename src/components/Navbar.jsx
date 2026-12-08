@@ -7,7 +7,8 @@ import { Link, useLocation } from "react-router-dom";
 const links = [
   { label: "Work", href: "/work", type: "route" },
   { label: "About", href: "/about", type: "route" },
-  { label: "Contact", href: "/#contact", type: "anchor" },
+  // The contact footer is on every page, so this scrolls in place.
+  { label: "Contact", href: "#contact", type: "anchor" },
 ];
 
 
@@ -41,7 +42,8 @@ export default function Navbar() {
           {links.map((link) => {
             const active =
               link.type === "route" &&
-              location.pathname === link.href;
+              (location.pathname === link.href ||
+                location.pathname.startsWith(`${link.href}/`));
 
             return link.type === "route" ? (
               <Link

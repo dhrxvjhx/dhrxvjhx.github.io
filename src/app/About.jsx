@@ -1,5 +1,6 @@
 
-import { ArrowDownToLine, ArrowUpRight } from "lucide-react";
+import { ArrowDownToLine } from "lucide-react";
+import useDocumentTitle from "../hooks/useDocumentTitle.js";
 
 const experience = [
   {
@@ -7,14 +8,14 @@ const experience = [
     role: "Product Manager Intern",
     period: "Jan 2026 — Mar 2026",
     description:
-      "Worked across design, engineering and QA to support feature delivery, product requirements and user stories for digital banking.",
+      "Drafted product requirements and user stories for digital banking features in the Kotak 811 mobile app, coordinated delivery across design, engineering and QA, and tested builds against their requirements before release.",
   },
   {
     organization: "Cygnet",
     role: "Digital Transformation Intern",
     period: "Jun 2025 — Oct 2025",
     description:
-      "Developed enterprise software features using the MERN stack and collaborated with QA to improve reliability and delivery workflows.",
+      "Built JPoxyMFG, a manufacturing management system for JPoxy Polymers (Laravel, React, TypeScript, MySQL) that replaced paper records, spreadsheets and a Teams app. Designed its production, batch allocation, dispatch and invoicing modules with JWT authentication and role-based access, containerised it with Docker, and shipped features for MERN-stack enterprise apps.",
   },
   {
     organization: "Codsoft",
@@ -30,11 +31,15 @@ const leadership = [
     organization: "Aaruush, SRM",
     role: "Joint Secretary",
     period: "Apr 2026 — Present",
+    detail:
+      "Part of the 48-member organising core of SRM's national techno-management fest. As Outreach Organiser, expanded its reach to 304 colleges and international institutions.",
   },
   {
     organization: "SRMMUN Society",
     role: "President",
     period: "May 2025 — Apr 2026",
+    detail:
+      "Led a 150-member organising committee to host a Model UN conference of 400+ attendees, after previously heading Operations.",
   },
   {
     organization: "ACM SIGCHI, SRM",
@@ -72,24 +77,58 @@ const education = [
 ];
 
 const skills = [
-  "C / C++",
-  "C#",
+  "JavaScript",
+  "TypeScript",
   "Python",
   "Java",
-  "JavaScript",
+  "C / C++",
+  "C#",
+  "PHP",
+  "SQL",
   "React",
   "Node.js",
   "Express",
+  "Laravel",
+  "Tailwind CSS",
+  "Framer Motion",
   "Unity",
+  "Lens Studio",
+  "MySQL",
+  "MongoDB",
   "Firebase",
-  "SQL",
-  "Figma",
+  "Docker",
+  "AWS",
+  "Google Cloud",
   "Git",
-  "UI/UX",
-  "Product Thinking",
-  "AR/VR",
+  "Figma",
   "OpenXR",
-  "APIs",
+  "ESP32",
+  "REST APIs",
+  "UI/UX",
+  "AR/VR",
+];
+
+const certifications = [
+  {
+    name: "Ethical Hacker",
+    issuer: "Cisco",
+    period: "Nov 2026",
+  },
+  {
+    name: "Google Cloud Skill Badges",
+    issuer: "Terraform, load balancing, networking, app dev environments",
+    period: "Apr 2026",
+  },
+  {
+    name: "AWS Academy Graduate",
+    issuer: "Cloud developing, cloud security, data engineering, generative AI",
+    period: "Mar 2026",
+  },
+  {
+    name: "Unity Essentials",
+    issuer: "Unity Technologies",
+    period: "Mar 2025",
+  },
 ];
 
 function SectionHeading({ index, label, title }) {
@@ -102,6 +141,8 @@ function SectionHeading({ index, label, title }) {
 }
 
 export default function About() {
+  useDocumentTitle("About");
+
   return (
     <main className="about-page">
       <section className="about-page-hero">
@@ -120,6 +161,8 @@ export default function About() {
               technology becomes something people can actually use.
               I enjoy moving between engineering, product thinking,
               design and experiments that don't fit neatly into one box.
+              Alongside that, I've spent around four years making AR lenses
+              in Lens Studio.
             </p>
             <span className="eyebrow">CHENNAI, INDIA</span>
           </div>
@@ -185,6 +228,9 @@ export default function About() {
                 <div>
                   <h3>{item.organization}</h3>
                   <p>{item.role}</p>
+                  {item.detail && (
+                    <p className="about-timeline-detail">{item.detail}</p>
+                  )}
                 </div>
                 <span className="about-period">{item.period}</span>
               </article>
@@ -210,6 +256,28 @@ export default function About() {
           <div className="skill-list">
             {skills.map((skill) => (
               <span key={skill}>{skill}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="about-page-section">
+        <div className="container">
+          <SectionHeading
+            index="05"
+            label="Certifications"
+            title="Along the way."
+          />
+
+          <div className="about-timeline">
+            {certifications.map((item) => (
+              <article className="about-timeline-row" key={item.name}>
+                <div>
+                  <h3>{item.name}</h3>
+                  <p>{item.issuer}</p>
+                </div>
+                <span className="about-period">{item.period}</span>
+              </article>
             ))}
           </div>
         </div>
