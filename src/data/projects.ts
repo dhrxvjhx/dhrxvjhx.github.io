@@ -345,8 +345,9 @@ export const projects = [
     ],
 
     facts: [
+      { label: "Context", value: "Introduction to Metaverse course, SRMIST" },
+      { label: "Built", value: "Feb – Apr 2025, team of three" },
       { label: "Platform", value: "Meta Quest 2 (OpenXR)" },
-      { label: "Hardware", value: "ESP32 + pulse sensor" },
       { label: "Exhibited", value: "Twin Tech Expo, 130+ visitors" },
     ],
 
@@ -365,6 +366,7 @@ export const projects = [
         body: [
           "Exposure therapy works by facing a fear in small, controlled steps. VR makes those steps easy to stage, but a headset can't see how the person inside it is actually coping.",
           "Fear Therapy closes that gap by reading the user's heart rate live and letting the experience respond to it.",
+          "It was built by a team of three between February and April 2025 for the Introduction to Metaverse course at SRMIST, as a digital-twin style link between a physical sensor and a virtual environment.",
         ],
       },
       {
@@ -564,7 +566,7 @@ export const projects = [
       { label: "Platform", value: "Snapchat" },
       { label: "Tool", value: "Lens Studio" },
       { label: "Published", value: "14 public lenses" },
-      { label: "Creating since", value: "2020" },
+      { label: "Active", value: "Dec 2020 – Oct 2024" },
     ],
 
     // Snapcodes for all 14 lenses. Open a sheet full size and scan a code
@@ -595,7 +597,7 @@ export const projects = [
         label: "Context",
         title: "Where the immersive work started.",
         body: [
-          "Long before the VR work, augmented reality started on a phone camera. Since 2020 I've been designing and publishing lenses for Snapchat in Lens Studio, and filters for Instagram.",
+          "Long before the VR work, augmented reality started on a phone camera. From December 2020 to October 2024 I designed and published lenses for Snapchat in Lens Studio, along with filters for Instagram.",
           "Lenses are a tight design brief: they have to read instantly on a small screen, react to a face or scene in real time, and be fun enough that people share what they captured.",
         ],
       },

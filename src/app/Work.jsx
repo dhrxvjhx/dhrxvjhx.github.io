@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
-import { ArrowDownRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { projects } from "../data/projects";
 import { ProjectCardContent } from "../components/ProjectCard.jsx";
+import { archive } from "../data/archive.js";
 import useDocumentTitle from "../hooks/useDocumentTitle.js";
 import { pages } from "../data/pages.js";
 
@@ -179,6 +180,61 @@ export default function Work() {
                 Nothing in this category just yet. More work is taking shape.
               </p>
             )}
+          </div>
+        </section>
+
+        <section className="work-archive" aria-labelledby="work-archive-title">
+          <div className="container">
+            <div className="section-heading">
+              <div>
+                <span className="section-label">Earlier work</span>
+                <h2 className="section-title serif" id="work-archive-title">
+                  Where it <span className="title-muted">started.</span>
+                </h2>
+              </div>
+              <span className="section-counter">
+                {String(archive.length).padStart(2, "0")} ENTRIES
+              </span>
+            </div>
+
+            <ul className="work-archive-list">
+              {archive.map((item) => (
+                <li className="work-archive-row" key={item.title}>
+                  <span className="work-archive-year">{item.year}</span>
+
+                  <div className="work-archive-main">
+                    <h3>
+                      {item.title}
+                      <span>{item.context}</span>
+                    </h3>
+                    <p>{item.description}</p>
+                  </div>
+
+                  <div className="work-archive-meta">
+                    {item.stat && (
+                      <span className="work-archive-stat">{item.stat}</span>
+                    )}
+                    <span className="work-archive-tags">
+                      {item.tags.join(" · ")}
+                    </span>
+                  </div>
+
+                  <div className="work-archive-links">
+                    {item.links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {link.label}
+                        <ArrowUpRight size={13} aria-hidden="true" />
+                      </a>
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       </main>

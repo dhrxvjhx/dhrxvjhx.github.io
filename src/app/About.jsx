@@ -39,7 +39,7 @@ const leadership = [
   {
     organization: "SRMMUN Society",
     role: "President",
-    period: "May 2025 — Apr 2026",
+    period: "May 2025 — Jul 2026",
     detail:
       "Led a 150-member organising committee to host a Model UN conference of 400+ attendees, after previously heading Operations.",
   },
@@ -54,8 +54,13 @@ const leadership = [
     period: "Jun 2025 — Dec 2025",
   },
   {
+    organization: "IEEE Computer Society, SRMIST",
+    role: "Head of Operations",
+    period: "Sep 2024 — Jun 2025",
+  },
+  {
     organization: "SRM Hackathon",
-    role: "Member",
+    role: "Sponsorship Member",
     period: "Oct 2024 — Jul 2025",
   },
 ];
@@ -75,6 +80,8 @@ const education = [
     institution: "Delhi Public School, Ahmedabad",
     qualification: "High School",
     period: "Apr 2021 — May 2023",
+    detail:
+      "Director of the Code Warriors coding club for two years, and a member of the student council.",
   },
 ];
 
@@ -131,6 +138,16 @@ const certifications = [
     issuer: "Unity Technologies",
     period: "Mar 2025",
   },
+  {
+    name: "Snapchat Lenses Workshop",
+    issuer: "Aaruush, SRM",
+    period: "Sep 2023",
+  },
+  {
+    name: "Software Engineering Virtual Experience",
+    issuer: "Goldman Sachs",
+    period: "Jun 2023",
+  },
 ];
 
 function SectionHeading({ index, label, title }) {
@@ -185,6 +202,9 @@ export default function About() {
                 <div>
                   <h3>{item.institution}</h3>
                   <p>{item.qualification}</p>
+                  {item.detail && (
+                    <p className="about-timeline-detail">{item.detail}</p>
+                  )}
                 </div>
                 <span className="about-period">{item.period}</span>
               </article>

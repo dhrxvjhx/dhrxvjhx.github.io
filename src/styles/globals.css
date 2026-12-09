@@ -3790,6 +3790,116 @@ input {
   text-align: center;
 }
 
+/* Work page: earlier work archive */
+.work-archive {
+  padding-block: 0 clamp(64px, 8vw, 104px);
+}
+
+.work-archive .section-heading {
+  padding-top: clamp(48px, 6vw, 72px);
+  border-top: 1px solid var(--line);
+}
+
+.work-archive-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.work-archive-row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1.6fr) minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 28px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+.work-archive-year,
+.work-archive-tags,
+.work-archive-stat {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.work-archive-year,
+.work-archive-tags {
+  color: var(--muted);
+}
+
+.work-archive-main h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.work-archive-main h3 span {
+  color: var(--muted);
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.work-archive-main p {
+  max-width: 34rem;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.work-archive-meta {
+  display: grid;
+  gap: 8px;
+}
+
+.work-archive-stat {
+  color: var(--accent);
+}
+
+.work-archive-links {
+  display: flex;
+  gap: 18px;
+}
+
+.work-archive-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text);
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 1px solid transparent;
+  transition: border-color 180ms ease;
+}
+
+.work-archive-links a:hover,
+.work-archive-links a:focus-visible {
+  border-bottom-color: currentColor;
+}
+
+@media (max-width: 760px) {
+  .work-archive-row {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 10px 18px;
+  }
+
+  .work-archive-meta,
+  .work-archive-links {
+    grid-column: 2;
+  }
+}
+
 /* 404 page */
 .not-found {
   display: flex;
