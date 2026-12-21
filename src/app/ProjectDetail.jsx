@@ -89,12 +89,8 @@ export default function ProjectDetail() {
       type: "custom",
       caption: "Cover artwork",
       content: (
-        <div
-          className={`project-detail-art artwork-${project.tone}`}
-          role="img"
-          aria-label={`Cover artwork for ${project.title}`}
-        >
-          <div className="project-detail-art-title">{project.title}</div>
+        <div className="gallery-artwork">
+          <ProjectArtwork project={project} />
         </div>
       ),
     },

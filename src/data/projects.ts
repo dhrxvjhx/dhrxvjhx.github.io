@@ -38,11 +38,6 @@ export const projects = [
     type: "product",
     href: "/work/1",
 
-    cover: {
-      src: "/projects/revalue/cover.webp",
-      alt: "ReValue landing page with the headline Your waste, revalued",
-    },
-
     links: [
       { label: "Visit live site", href: "https://re-value.vercel.app" },
       { label: "View source", href: "https://github.com/dhrxvjhx/ReValue" },
@@ -437,11 +432,6 @@ export const projects = [
     tone: "teal",
     type: "trigger",
     href: "/work/5",
-
-    cover: {
-      src: "/projects/claimshield/cls-engine.webp",
-      alt: "ClaimShield pitch slide showing a Contextual Legitimacy Score of 94 out of 100",
-    },
 
     links: [
       { label: "Try the demo", href: "https://guidewire-devtrails-zeta.vercel.app/" },
