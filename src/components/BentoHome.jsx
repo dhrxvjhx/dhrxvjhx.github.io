@@ -157,7 +157,7 @@ export default function BentoHome() {
           </p>
           <p>
             <strong>Aaruush A'26</strong>
-            <span>Joint secretary for outreach</span>
+            <span>Joint secretary & outreach organiser</span>
           </p>
         </Link>
       </div>
