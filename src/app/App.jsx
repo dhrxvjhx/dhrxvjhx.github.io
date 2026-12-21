@@ -3,10 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Suspense, lazy, useEffect } from "react";
 
 import Navbar from "../components/Navbar.jsx";
-import Hero from "../components/Hero.jsx";
-import SelectedWork from "../components/SelectedWork.jsx";
-import Disciplines from "../components/Disciplines.jsx";
-import AboutExperience from "../components/AboutExperience.jsx";
+import BentoHome from "../components/BentoHome.jsx";
 import Footer from "../components/Footer.jsx";
 // Home loads immediately; the other pages load when first visited.
 const About = lazy(() => import("./About.jsx"));
@@ -39,10 +36,7 @@ function Home() {
 
   return (
     <main id="home">
-      <Hero />
-      <SelectedWork />
-      <Disciplines />
-      <AboutExperience />
+      <BentoHome />
     </main>
   );
 }

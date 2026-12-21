@@ -10,9 +10,10 @@ export default function NotFound({
 
   return (
     <main className="not-found container">
+      <div className="not-found-inner">
       <span className="section-label">404</span>
 
-      <h1 className="not-found-title serif">Page not found</h1>
+      <h1 className="not-found-title">Page not found</h1>
 
       <p className="not-found-message">
         {title} {message}
@@ -27,6 +28,7 @@ export default function NotFound({
           Browse all work
           <ArrowUpRight size={15} />
         </Link>
+      </div>
       </div>
     </main>
   );

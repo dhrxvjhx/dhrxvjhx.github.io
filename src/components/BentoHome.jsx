@@ -1,0 +1,172 @@
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
+import { site } from "../data/site.js";
+import HeroArt from "./HeroArt.jsx";
+
+// The homepage: one grid of tiles. Every number here is verified;
+// see the matching project in src/data/projects.ts for sources.
+export default function BentoHome() {
+  return (
+    <div className="container">
+      <div className="bx-grid bx-home">
+        {/* Introduction */}
+        <section className="tile bx-intro span-2 row-2">
+          <div className="bx-intro-who">
+            <span className="bx-avatar" aria-hidden="true">
+              DJ
+            </span>
+            <div>
+              <p className="bx-intro-name">Dhruv Jha</p>
+              <p className="bx-intro-place">Chennai · from Ahmedabad</p>
+            </div>
+          </div>
+
+          <div>
+            <h1 className="bx-intro-title">
+              I build web apps, and the AR lenses people play with.
+            </h1>
+            <p className="bx-intro-text">
+              Final-year CS at SRMIST, product intern at Kotak 811 earlier
+              this year, looking for full-stack and SWE roles.
+            </p>
+            <div className="bx-actions">
+              <Link className="bx-button is-dark" to="/work">
+                See all work
+              </Link>
+              <a className="bx-button" href={`mailto:${site.email}`}>
+                Email me
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* ReValue */}
+        <Link className="tile tile-link t-green bx-revalue span-2" to="/work/1">
+          <div className="bx-tile-head">
+            <span className="bx-tile-title">ReValue</span>
+            <span className="bx-tile-kicker">Campus recycling app →</span>
+          </div>
+          <p className="bx-tile-text">
+            Points come only from weight an agent checks at the door.
+          </p>
+          <img
+            className="bx-revalue-shot"
+            src="/projects/revalue/phones.webp"
+            alt="ReValue student, agent and admin screens on phones"
+            width="1600"
+            height="1000"
+          />
+        </Link>
+
+        {/* The orbital artwork from the old hero lives on as a tile */}
+        <div className="tile t-art bx-art">
+          <HeroArt />
+        </div>
+
+        {/* Fear Therapy */}
+        <Link className="tile tile-link t-butter bx-stat" to="/work/4">
+          <span className="tile-label">Fear Therapy · VR</span>
+          <div>
+            <p className="bx-stat-number">130+</p>
+            <p className="bx-tile-text">
+              people tried it at Twin Tech Expo. It reacts to your heart
+              rate.
+            </p>
+          </div>
+        </Link>
+
+        {/* ClaimShield */}
+        <Link className="tile tile-link t-navy bx-claimshield span-2" to="/work/5">
+          <div>
+            <span className="tile-label">Hackathon · DEVTrails 2026</span>
+            <p className="bx-tile-title">ClaimShield</p>
+            <p className="bx-tile-text">
+              Insurance for delivery workers that pays out on its own. I
+              led the team to the preliminary final.
+            </p>
+          </div>
+          <img
+            src="/projects/claimshield/cls-engine.webp"
+            alt="ClaimShield slide showing a Contextual Legitimacy Score of 94"
+            width="1600"
+            height="900"
+            loading="lazy"
+          />
+        </Link>
+
+        {/* Internships */}
+        <Link className="tile tile-link bx-list" to="/about">
+          <span className="tile-label">Work</span>
+          <p>
+            <strong>Kotak 811</strong>
+            <span>Product intern · Jan – Mar 2026</span>
+          </p>
+          <p>
+            <strong>Cygnet</strong>
+            <span>Built JPoxyMFG · Jun – Oct 2025</span>
+          </p>
+        </Link>
+
+        {/* Snap lenses */}
+        <Link className="tile tile-link t-yellow bx-snap" to="/work/6">
+          <img
+            src="/projects/snap-lenses/snapcode.webp"
+            alt="Snapcode for one of Dhruv's Snapchat lenses"
+            width="96"
+            height="96"
+            loading="lazy"
+          />
+          <div>
+            <p className="bx-tile-title is-small">Scan me</p>
+            <p className="bx-tile-text">
+              Snapchat lenses I made, 2020 to 2024
+            </p>
+          </div>
+        </Link>
+
+        {/* Wildfire */}
+        <Link className="tile tile-link t-ink bx-stat" to="/work/3">
+          <span className="tile-label">Wildfire Intelligence · Research</span>
+          <div>
+            <p className="bx-stat-number is-words">Paper submitted</p>
+            <p className="bx-tile-text">July 2026 · fire spread in Nainital</p>
+          </div>
+        </Link>
+
+        {/* CloudGuard */}
+        <Link className="tile tile-link bx-note" to="/work/2">
+          <span className="tile-label">CloudGuard AI · Backend</span>
+          <p>
+            A multi-tenant API that scans cloud resources against security
+            policies.
+          </p>
+        </Link>
+
+        {/* Earlier work */}
+        <Link className="tile tile-link bx-note" to="/work#earlier-work">
+          <span className="tile-label">Where it started · 2021</span>
+          <p>VS Code themes with 2,000+ and 1,100+ installs.</p>
+        </Link>
+
+        {/* Leadership */}
+        <Link className="tile tile-link t-lilac bx-list" to="/about">
+          <span className="tile-label">Outside of code</span>
+          <p>
+            <strong>SRMMUN</strong>
+            <span>President until July 2026: a 150-member committee, 400+ attendees</span>
+          </p>
+          <p>
+            <strong>Aaruush A'26</strong>
+            <span>Joint secretary for outreach</span>
+          </p>
+        </Link>
+      </div>
+
+      <p className="bx-more">
+        <Link to="/work">
+          All projects <ArrowUpRight size={15} aria-hidden="true" />
+        </Link>
+      </p>
+    </div>
+  );
+}

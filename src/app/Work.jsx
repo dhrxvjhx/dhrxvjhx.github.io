@@ -87,9 +87,9 @@ export default function Work() {
     // Respect the visitor's "reduce motion" system setting.
     <MotionConfig reducedMotion="user">
       <main className="work-page">
-        <section className="work-page-hero">
-          <div className="container">
-            <h1 className="work-page-title serif">Work</h1>
+        <section className="work-page-hero container">
+          <div className="tile work-hero-tile">
+            <h1 className="work-page-title">Work</h1>
 
             <div className="work-page-intro">
               <p>
@@ -105,11 +105,11 @@ export default function Work() {
           </div>
         </section>
 
-        <section className="work-index section" id="project-index">
+        <section className="work-index" id="project-index">
           <div className="container">
             <div className="work-index-heading">
               <div>
-                <h2 className="section-title serif">Projects</h2>
+                <h2 className="section-title">Projects</h2>
               </div>
 
               <span className="section-counter">
@@ -167,11 +167,16 @@ export default function Work() {
           </div>
         </section>
 
-        <section className="work-archive" aria-labelledby="work-archive-title">
+        <section
+          className="work-archive"
+          id="earlier-work"
+          aria-labelledby="work-archive-title"
+        >
           <div className="container">
+            <div className="tile work-archive-tile">
             <div className="section-heading">
               <div>
-                <h2 className="section-title serif" id="work-archive-title">
+                <h2 className="section-title" id="work-archive-title">
                   Earlier work
                 </h2>
                 <p className="work-archive-intro">
@@ -218,6 +223,7 @@ export default function Work() {
                 </li>
               ))}
             </ul>
+            </div>
           </div>
         </section>
       </main>

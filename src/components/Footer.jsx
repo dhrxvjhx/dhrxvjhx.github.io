@@ -1,69 +1,32 @@
-
-import { ArrowUpRight, FileText, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { site } from "../data/site.js";
 
 export default function Footer() {
   return (
     <footer id="contact" className="footer">
       <div className="container">
-        <div className="footer-main">
-          <div className="footer-copy-block">
-            <h2 className="footer-title serif">
-              Get in touch
-            </h2>
-            <p className="footer-note">
-              If you're hiring, want to build something together, or have
-              a question about one of these projects, email me.
-            </p>
-          </div>
+        <div className="tile t-blue footer-tile">
+          <h2 className="footer-title">Hiring? Let's talk.</h2>
 
-          <a href={`mailto:${site.email}`} className="footer-contact">
-            {site.email}
-            <ArrowUpRight size={17} />
-          </a>
+          <div className="footer-links">
+            <a href={`mailto:${site.email}`} className="footer-email">
+              {site.email}
+            </a>
+            <a href={site.github} target="_blank" rel="noreferrer">
+              GitHub <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+            <a href={site.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+            <a href={site.resume} target="_blank" rel="noreferrer">
+              Résumé <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
         <div className="footer-bottom">
-          <span className="footer-copyright">
-            © {new Date().getFullYear()} Dhruv Jha
-          </span>
-
-          <div className="footer-socials">
-            <a
-              href={site.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-            >
-              <Github size={17} />
-            </a>
-
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-            >
-              <Linkedin size={17} />
-            </a>
-
-            <a href={`mailto:${site.email}`} aria-label="Email">
-              <Mail size={17} />
-            </a>
-
-            <a
-              href={site.resume}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Résumé"
-            >
-              <FileText size={17} />
-            </a>
-          </div>
-
-          <a className="back-top" href="#top">
-            Back to top ↑
-          </a>
+          <span>© {new Date().getFullYear()} Dhruv Jha</span>
+          <a href="#top">Back to top ↑</a>
         </div>
       </div>
     </footer>

@@ -153,7 +153,7 @@ const certifications = [
 function SectionHeading({ title }) {
   return (
     <div className="about-page-heading">
-      <h2 className="serif">{title}</h2>
+      <h2>{title}</h2>
     </div>
   );
 }
@@ -165,7 +165,7 @@ export default function About() {
     <main className="about-page">
       <section className="about-page-hero">
         <div className="container">
-          <h1 className="about-page-title serif">About</h1>
+          <h1 className="about-page-title">About</h1>
 
           <div className="about-page-intro">
             <p>
@@ -289,7 +289,7 @@ export default function About() {
       <section className="about-page-resume">
         <div className="container resume-row">
           <div>
-            <h2 className="serif">Résumé</h2>
+            <h2>Résumé</h2>
           </div>
 
           <a

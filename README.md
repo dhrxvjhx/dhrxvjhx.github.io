@@ -17,6 +17,8 @@ Personal portfolio of Dhruv Jha: software engineering, product work, geospatial 
 
 The artwork on the cards and project pages is drawn entirely with CSS. There are no illustration images.
 
+Earlier designs are kept on their own branches: the minimal design on `minimal-2026`, and dhruv.os on `master`.
+
 ## Running locally
 
 ```bash
@@ -32,10 +34,11 @@ npm run lint      # ESLint
 ```
 src/
 ├── app/            Pages: App (routes + homepage), Work, About, ProjectDetail, NotFound
-├── components/     Navbar, Footer, Hero, SelectedWork, Disciplines, AboutExperience,
-│                   ProjectCard (card + CSS artwork), ProjectGallery (gallery + lightbox)
+├── components/     Navbar, Footer, BentoHome (homepage tiles), HeroArt (orbital "D"),
+│                   ProjectCard (card + CSS artwork), ProjectGallery (pop-up gallery)
 ├── data/
 │   ├── projects.ts All project content and case studies
+│   ├── archive.js  Earlier work on the Work page
 │   └── site.js     Email, social and résumé links
 ├── hooks/          useDocumentTitle
 └── styles/         globals.css
