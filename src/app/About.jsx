@@ -1,5 +1,6 @@
 
-import { ArrowDownToLine } from "lucide-react";
+import { ArrowDownToLine, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import useDocumentTitle from "../hooks/useDocumentTitle.js";
 import { pages } from "../data/pages.js";
 import { site } from "../data/site.js";
@@ -119,6 +120,11 @@ const skills = [
 
 const certifications = [
   {
+    name: "Oracle Cloud Infrastructure Certified Foundations Associate",
+    issuer: "Oracle",
+    period: "Dec 2026",
+  },
+  {
     name: "Ethical Hacker",
     issuer: "Cisco",
     period: "Nov 2026",
@@ -145,8 +151,8 @@ const certifications = [
   },
   {
     name: "Software Engineering Virtual Experience",
-    issuer: "Goldman Sachs",
-    period: "Jun 2023",
+    issuer: "Goldman Sachs, via Forage",
+    period: "Aug 2024",
   },
 ];
 
@@ -283,6 +289,10 @@ export default function About() {
               </article>
             ))}
           </div>
+
+          <Link className="arrow-link about-certs-link" to="/certifications">
+            All certificates and badges <ArrowRight size={15} />
+          </Link>
         </div>
       </section>
 

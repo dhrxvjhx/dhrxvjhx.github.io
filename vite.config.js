@@ -16,6 +16,7 @@ const routes = [
   { path: "/", title: fullTitle(), description: DEFAULT_DESCRIPTION },
   { path: "/work", title: fullTitle(pages.work.title), description: pages.work.description },
   { path: "/about", title: fullTitle(pages.about.title), description: pages.about.description },
+  { path: "/certifications", title: fullTitle(pages.certifications.title), description: pages.certifications.description },
   ...projects.map((project) => ({
     path: project.href,
     title: fullTitle(project.title),

@@ -1448,6 +1448,453 @@ dd {
 }
 
 /* ========================================
+   CERTIFICATIONS
+======================================== */
+
+.span-3 {
+  grid-column: span 3;
+}
+
+.certs-page .tile {
+  overflow: visible;
+}
+
+.certs-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 40px;
+  padding: 36px 40px;
+}
+
+.certs-title {
+  max-width: 9ch;
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.certs-intro {
+  max-width: 520px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.certs-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 460px;
+}
+
+.certs-filter {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #f0efea;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.certs-filter span {
+  opacity: 0.6;
+}
+
+.certs-filter[aria-pressed="true"] {
+  background: var(--text);
+  color: #fff;
+}
+
+.certs-oracle,
+.certs-total {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 260px;
+}
+
+.certs-oracle {
+  padding: 32px;
+}
+
+.certs-oracle-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.certs-oracle-top img {
+  height: 96px;
+  width: auto;
+}
+
+.certs-newest {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #2a2a2a;
+  color: #d9f2c4;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.certs-oracle-name {
+  margin-top: 6px;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.certs-oracle-meta,
+.certs-total-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.certs-oracle-meta {
+  color: #d0d0d0;
+}
+
+.certs-oracle-meta a,
+.certs-total-links a,
+.cert-out {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.certs-oracle-meta a {
+  color: #fff;
+}
+
+.certs-total-number {
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.certs-total-number + p {
+  margin-top: 8px;
+  color: #e6ebfd;
+  font-size: 15px;
+}
+
+.certs-gc {
+  background: #e3eefb;
+  --muted: #24406e;
+}
+
+.certs-aws {
+  background: #fff1d6;
+  --muted: #5c3d00;
+}
+
+.cert-provider {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cert-out {
+  font-size: 14px;
+}
+
+.cert-provider-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cert-provider-name h2 {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.cert-provider-name p {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cert-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.cert-mark.is-gc {
+  background: #1a56c4;
+  color: #fff;
+}
+
+.cert-mark.is-aws {
+  background: #232f3e;
+  color: #ffb547;
+}
+
+.certs-pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Hover previews */
+.cert {
+  position: relative;
+}
+
+.cert:hover,
+.cert:focus-visible {
+  z-index: 40;
+}
+
+.cert-pv {
+  position: absolute;
+  z-index: 40;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  display: none;
+  width: 380px;
+  margin-left: -190px;
+  padding: 8px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 30%);
+  pointer-events: none;
+}
+
+.cert-pv.is-badge {
+  width: 220px;
+  margin-left: -110px;
+  padding: 14px;
+}
+
+.cert-pv img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+@media (hover: hover) and (min-width: 1001px) {
+  .cert:hover .cert-pv,
+  .cert:focus-visible .cert-pv {
+    display: block;
+  }
+}
+
+.cert-tag {
+  display: inline-flex;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 7%);
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+}
+
+.t-navy .cert-tag {
+  background: rgb(255 255 255 / 12%);
+}
+
+.cert-sub {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cert-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.cert-thumb {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.cert-thumb.is-wide {
+  width: 54px;
+  height: 34px;
+}
+
+.certs-cisco-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.cert-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  background: #f4f4f2;
+}
+
+.cert-box-badge {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.cert-box-doc {
+  width: 90px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: top;
+  background: #fff;
+}
+
+.certs-unity-link,
+.certs-holopin-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.certs-unity-link img {
+  width: 84px;
+  height: auto;
+  margin-bottom: 6px;
+}
+
+.certs-holopin-badges {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.certs-holopin-badges img {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+}
+
+.certs-list h2,
+.certs-chips h2 {
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.cert-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid rgb(127 127 127 / 18%);
+}
+
+.cert-row strong {
+  font-weight: 700;
+}
+
+.cert-when {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.certs-chips > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cert-chip {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 14px;
+}
+
+.cert-chip strong {
+  font-weight: 700;
+}
+
+.cert-chip-sub {
+  color: var(--muted);
+}
+
+.about-certs-link {
+  margin-top: 20px;
+}
+
+@media (max-width: 1000px) {
+  .span-3 {
+    grid-column: span 2;
+  }
+
+  .certs-filters {
+    justify-content: flex-start;
+  }
+
+  .certs-total {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .certs-hero,
+  .certs-oracle {
+    padding: 22px;
+  }
+
+  .certs-oracle-name {
+    font-size: 22px;
+  }
+
+  .certs-pairs,
+  .certs-cisco-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .certs-unity,
+  .certs-holopin {
+    grid-column: span 2;
+  }
+}
+
+/* ========================================
    SMALLER SCREENS
 ======================================== */
 

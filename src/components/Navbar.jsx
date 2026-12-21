@@ -11,6 +11,8 @@ const links = [
 
 function isActive(pathname, href) {
   if (href === "/") return pathname === "/";
+  // The certifications page is part of About.
+  if (href === "/about" && pathname.startsWith("/certifications")) return true;
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 

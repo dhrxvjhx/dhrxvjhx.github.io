@@ -17,6 +17,11 @@ export const pages = {
     description:
       "About Dhruv Jha: computer science student at SRM and IIT Madras, with internships at Kotak 811 and Cygnet and leadership roles at Aaruush and SRMMUN.",
   },
+  certifications: {
+    title: "Certifications and badges",
+    description:
+      "Dhruv Jha's certifications and badges: Oracle Cloud Infrastructure, Cisco, Google Cloud and AWS Academy, plus courses, hackathons and events, with the real certificates.",
+  },
 };
 
 export function fullTitle(title) {

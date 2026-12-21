@@ -9,6 +9,7 @@ import Footer from "../components/Footer.jsx";
 const About = lazy(() => import("./About.jsx"));
 const Work = lazy(() => import("./Work.jsx"));
 const ProjectDetail = lazy(() => import("./ProjectDetail.jsx"));
+const Certifications = lazy(() => import("./Certifications.jsx"));
 const NotFound = lazy(() => import("./NotFound.jsx"));
 import useDocumentTitle from "../hooks/useDocumentTitle.js";
 
@@ -56,6 +57,7 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/work" element={<Work />} />
             <Route path="/about" element={<About />} />
+            <Route path="/certifications" element={<Certifications />} />
             <Route path="/work/:id" element={<ProjectDetail />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
