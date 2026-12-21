@@ -16,14 +16,13 @@ export default function SelectedWork() {
       <div className="container">
         <div className="section-heading">
           <div>
-            <span className="section-label">Selected work</span>
             <h2 className="section-title serif" id="selected-work-title">
-              Things I&apos;ve <span className="title-muted">built.</span>
+              Recent projects
             </h2>
           </div>
 
           <Link className="arrow-link" to="/work">
-            All {String(projects.length).padStart(2, "0")} projects
+            All {projects.length} projects
             <ArrowUpRight size={15} />
           </Link>
         </div>

@@ -8,17 +8,17 @@ export default function Footer() {
       <div className="container">
         <div className="footer-main">
           <div className="footer-copy-block">
-            <span className="eyebrow">CONTACT</span>
-
             <h2 className="footer-title serif">
-              Have something
-              <br />
-              <span>to talk about?</span>
+              Get in touch
             </h2>
+            <p className="footer-note">
+              If you're hiring, want to build something together, or have
+              a question about one of these projects, email me.
+            </p>
           </div>
 
           <a href={`mailto:${site.email}`} className="footer-contact">
-            Get in touch
+            {site.email}
             <ArrowUpRight size={17} />
           </a>
         </div>
@@ -62,7 +62,7 @@ export default function Footer() {
           </div>
 
           <a className="back-top" href="#top">
-            BACK TO TOP ↑
+            Back to top ↑
           </a>
         </div>
       </div>

@@ -8,23 +8,23 @@ const experience = [
   {
     organization: "Kotak 811",
     role: "Product Manager Intern",
-    period: "Jan 2026 — Mar 2026",
+    period: "Jan 2026 – Mar 2026",
     description:
       "Drafted product requirements and user stories for digital banking features in the Kotak 811 mobile app, coordinated delivery across design, engineering and QA, and tested builds against their requirements before release.",
   },
   {
     organization: "Cygnet",
     role: "Digital Transformation Intern",
-    period: "Jun 2025 — Oct 2025",
+    period: "Jun 2025 – Oct 2025",
     description:
       "Built JPoxyMFG, a manufacturing management system for JPoxy Polymers (Laravel, React, TypeScript, MySQL) that replaced paper records, spreadsheets and a Teams app. Designed its production, batch allocation, dispatch and invoicing modules with JWT authentication and role-based access, containerised it with Docker, and shipped features for MERN-stack enterprise apps.",
   },
   {
-    organization: "Codsoft",
+    organization: "CodSoft",
     role: "Web Development Intern",
-    period: "Jan 2024 — Feb 2024",
+    period: "Jan 2024 – Feb 2024",
     description:
-      "Built responsive web interfaces and worked on backend APIs and database design for a blog management system.",
+      "Completed three front-end tasks: a personal portfolio, a responsive landing page built with Tailwind CSS, and a calculator app.",
   },
 ];
 
@@ -32,36 +32,36 @@ const leadership = [
   {
     organization: "Aaruush, SRM",
     role: "Joint Secretary",
-    period: "Apr 2026 — Present",
+    period: "Apr 2026 – Present",
     detail:
       "Part of the 48-member organising core of SRM's national techno-management fest. As Outreach Organiser, expanded its reach to 304 colleges and international institutions.",
   },
   {
     organization: "SRMMUN Society",
     role: "President",
-    period: "May 2025 — Jul 2026",
+    period: "May 2025 – Jul 2026",
     detail:
       "Led a 150-member organising committee to host a Model UN conference of 400+ attendees, after previously heading Operations.",
   },
   {
     organization: "ACM SIGCHI, SRM",
     role: "Webmaster",
-    period: "Oct 2024 — Mar 2026",
+    period: "Oct 2024 – Mar 2026",
   },
   {
     organization: "Newton School Coding Club, SRM",
     role: "Associate Director",
-    period: "Jun 2025 — Dec 2025",
+    period: "Jun 2025 – Dec 2025",
   },
   {
     organization: "IEEE Computer Society, SRMIST",
     role: "Head of Operations",
-    period: "Sep 2024 — Jun 2025",
+    period: "Sep 2024 – Jun 2025",
   },
   {
     organization: "SRM Hackathon",
     role: "Sponsorship Member",
-    period: "Oct 2024 — Jul 2025",
+    period: "Oct 2024 – Jul 2025",
   },
 ];
 
@@ -69,17 +69,17 @@ const education = [
   {
     institution: "SRM Institute of Science and Technology",
     qualification: "B.Tech, Computer Science and Engineering",
-    period: "Aug 2023 — Present",
+    period: "Aug 2023 – Present",
   },
   {
     institution: "IIT Madras",
     qualification: "B.S., Data Science and Applications",
-    period: "Jan 2024 — Present",
+    period: "Jan 2024 – Present",
   },
   {
     institution: "Delhi Public School, Ahmedabad",
     qualification: "High School",
-    period: "Apr 2021 — May 2023",
+    period: "Apr 2021 – May 2023",
     detail:
       "Director of the Code Warriors coding club for two years, and a member of the student council.",
   },
@@ -150,10 +150,9 @@ const certifications = [
   },
 ];
 
-function SectionHeading({ index, label, title }) {
+function SectionHeading({ title }) {
   return (
     <div className="about-page-heading">
-      <span className="eyebrow">{index} / {label}</span>
       <h2 className="serif">{title}</h2>
     </div>
   );
@@ -166,24 +165,16 @@ export default function About() {
     <main className="about-page">
       <section className="about-page-hero">
         <div className="container">
-          <span className="section-label">A little more context</span>
-
-          <h1 className="about-page-title serif">
-            Not just one
-            <br />
-            <span>kind of builder.</span>
-          </h1>
+          <h1 className="about-page-title serif">About</h1>
 
           <div className="about-page-intro">
             <p>
-              I'm Dhruv, a computer science student interested in how
-              technology becomes something people can actually use.
-              I enjoy moving between engineering, product thinking,
-              design and experiments that don't fit neatly into one box.
-              Alongside that, I've spent around four years making AR lenses
-              in Lens Studio.
+              I'm Dhruv. I study computer science at SRM and data science
+              through IIT Madras. This is the longer version of my résumé:
+              where I've worked, the student groups I've helped run, the
+              tools I use and my certifications.
             </p>
-            <span className="eyebrow">CHENNAI, INDIA</span>
+            <span className="eyebrow">Chennai, India</span>
           </div>
         </div>
       </section>
@@ -191,9 +182,7 @@ export default function About() {
       <section className="about-page-section">
         <div className="container">
           <SectionHeading
-            index="01"
-            label="Education"
-            title="Where I'm learning."
+            title="Education"
           />
 
           <div className="about-timeline">
@@ -216,9 +205,7 @@ export default function About() {
       <section className="about-page-section alternate">
         <div className="container">
           <SectionHeading
-            index="02"
-            label="Professional experience"
-            title="Work in practice."
+            title="Work experience"
           />
 
           <div className="about-experience-list">
@@ -239,9 +226,7 @@ export default function About() {
       <section className="about-page-section">
         <div className="container">
           <SectionHeading
-            index="03"
-            label="Leadership"
-            title="Working with people."
+            title="Leadership"
           />
 
           <div className="about-timeline">
@@ -265,13 +250,11 @@ export default function About() {
         <div className="container skills-layout">
           <div>
             <SectionHeading
-              index="04"
-              label="Toolkit"
-              title="Things I work with."
+              title="Skills"
             />
             <p className="about-detail skills-description">
-              A practical mix of software engineering, product development
-              and creative technology. The tools change; the curiosity stays.
+              Languages, frameworks and tools I've used in the projects and
+              internships on this site.
             </p>
           </div>
 
@@ -286,9 +269,7 @@ export default function About() {
       <section className="about-page-section">
         <div className="container">
           <SectionHeading
-            index="05"
-            label="Certifications"
-            title="Along the way."
+            title="Certifications"
           />
 
           <div className="about-timeline">
@@ -308,8 +289,7 @@ export default function About() {
       <section className="about-page-resume">
         <div className="container resume-row">
           <div>
-            <span className="section-label">Want the concise version?</span>
-            <h2 className="serif">The full résumé.</h2>
+            <h2 className="serif">Résumé</h2>
           </div>
 
           <a

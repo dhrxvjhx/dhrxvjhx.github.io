@@ -10,7 +10,6 @@ function CaseStudySection({ section }) {
   return (
     <section className="project-detail-overview">
       <div>
-        <span className="section-label">{section.label}</span>
         <h2 className="serif">{section.title}</h2>
       </div>
 
@@ -85,17 +84,9 @@ export default function ProjectDetail() {
       role="img"
       aria-label={`Signature artwork for ${project.title}`}
     >
-      <span className="artwork-index">
-        {project.number} / SELECTED WORK
-      </span>
-
       <div className="project-detail-art-title serif">
         {project.title}
       </div>
-
-      <span className="project-detail-art-caption">
-        AN EXPLORATION IN {project.category}
-      </span>
     </div>
   );
 
@@ -103,7 +94,7 @@ export default function ProjectDetail() {
     {
       type: "custom",
       content: signatureArtwork,
-      caption: `${project.title} — signature artwork`,
+      caption: "Cover artwork",
     },
     ...(project.gallery ?? []),
   ];
@@ -114,20 +105,16 @@ export default function ProjectDetail() {
       <section className="project-detail-hero container">
         <Link to="/work" className="project-back">
           <ArrowLeft size={16} />
-          <span>Back to selected work</span>
+          <span>All projects</span>
         </Link>
 
         <div className="project-detail-topline">
-          <span className="section-label">
-            PROJECT / {project.number}
-          </span>
+          <span className="section-label">{project.category}</span>
           <span className="eyebrow">{project.year}</span>
         </div>
 
         <div className="project-detail-intro">
           <div className="project-detail-intro-main">
-            <p className="eyebrow">{project.category}</p>
-
             <h1 className="project-detail-title serif">
               {project.title}
             </h1>
@@ -174,7 +161,7 @@ export default function ProjectDetail() {
         </div>
       </section>
 
-      {/* Gallery — the signature artwork is always the first slide */}
+      {/* Gallery: the cover artwork is always the first slide */}
       <ProjectGallery
         items={galleryItems}
         projectTitle={project.title}
@@ -183,7 +170,7 @@ export default function ProjectDetail() {
       />
 
       <section className="container project-detail-content">
-        {/* Case study — falls back to the short description */}
+        {/* Case study, or the short description if there isn't one */}
         {caseStudy.length > 0 ? (
           caseStudy.map((section) => (
             <CaseStudySection key={section.title} section={section} />
@@ -191,8 +178,7 @@ export default function ProjectDetail() {
         ) : (
           <CaseStudySection
             section={{
-              label: "Overview",
-              title: "The idea behind it.",
+              title: "Overview",
               body: [project.description],
             }}
           />
@@ -201,10 +187,7 @@ export default function ProjectDetail() {
         {project.stack?.length > 0 && (
           <section className="project-detail-overview">
             <div>
-              <span className="section-label">
-                Technologies & disciplines
-              </span>
-              <h2 className="serif">How it comes together.</h2>
+              <h2 className="serif">Built with</h2>
             </div>
 
             <div className="project-case-stack">
@@ -236,9 +219,7 @@ export default function ProjectDetail() {
             </div>
 
             <div className="project-next-copy">
-              <span className="eyebrow">
-                {nextProject.number} / {nextProject.category}
-              </span>
+              <span className="eyebrow">{nextProject.category}</span>
               <h2 className="project-next-title serif">
                 {nextProject.title}
               </h2>

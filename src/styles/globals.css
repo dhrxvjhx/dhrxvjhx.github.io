@@ -96,19 +96,7 @@ input {
   align-items: center;
   gap: 12px;
   color: var(--muted);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.section-label::before {
-  width: 7px;
-  height: 7px;
-  flex: 0 0 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  content: "";
+  font-size: 14px;
 }
 
 .serif {
@@ -129,10 +117,7 @@ input {
 
 .eyebrow {
   color: var(--muted);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: 13px;
 }
 
 .arrow-link {
@@ -312,9 +297,12 @@ input {
 .hero-location,
 .hero-foot-right {
   color: var(--muted);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.hero-foot-right:hover {
+  color: var(--text);
 }
 
 .hero-main {
@@ -538,9 +526,7 @@ input {
 .section-counter {
   padding-bottom: 8px;
   color: var(--muted);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
+  font-size: 13px;
 }
 
 
@@ -3954,4 +3940,56 @@ input {
 /* Placeholder while a page's code loads, so the footer doesn't jump up */
 .route-loading {
   min-height: 100vh;
+}
+
+/* ========================================
+   REAL PROJECT COVERS, COUNTS, NOTES
+======================================== */
+
+.work-cover {
+  width: 100%;
+  aspect-ratio: 1.35;
+  overflow: hidden;
+  background: #060c0f;
+}
+
+.work-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.work-project-visual:hover .work-cover img {
+  transform: scale(1.025);
+}
+
+.category-card-count {
+  display: block;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer-note {
+  max-width: 440px;
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.work-archive-intro {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.hero-role {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: clamp(24px, 2.6vw, 36px);
+  font-style: italic;
+  line-height: 1.2;
 }

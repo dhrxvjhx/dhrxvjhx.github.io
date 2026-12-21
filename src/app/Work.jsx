@@ -26,23 +26,20 @@ const disciplineSlugMap = {
   "ai-research": "ai-research",
 };
 
-function ProjectCard({ project, index }) {
+function ProjectCard({ project }) {
   return (
     <motion.article
       className="work-project-card"
       layout
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 10 }}
-      transition={{ duration: 0.32, delay: index * 0.035 }}
+      initial={false}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
     >
       <ProjectCardContent project={project} />
     </motion.article>
   );
 }
-
-const years = projects.map((project) => Number.parseInt(project.year, 10));
-const yearRange = `${Math.min(...years)}—${Math.max(...years)}`;
 
 function filterFromHash(hash) {
   const slug = decodeURIComponent(hash.replace(/^#/, ""));
@@ -92,27 +89,17 @@ export default function Work() {
       <main className="work-page">
         <section className="work-page-hero">
           <div className="container">
-            <div className="work-page-topline">
-              <span className="section-label">
-                A selection of things made
-              </span>
-              <span className="eyebrow">INDEX / {yearRange}</span>
-            </div>
-
-            <h1 className="work-page-title serif">
-              Work in
-              <br />
-              <span>progress,</span> and beyond.
-            </h1>
+            <h1 className="work-page-title serif">Work</h1>
 
             <div className="work-page-intro">
               <p>
-                A collection of applications, research, interfaces and
-                experiments shaped by curiosity and the process of making.
+                Course projects, hackathon builds, a research paper and a
+                few years of AR lenses. Each page links to the code or a
+                live demo where there is one.
               </p>
 
               <a href="#project-index" className="work-page-jump">
-                Browse the index <ArrowDownRight size={16} />
+                Jump to projects <ArrowDownRight size={16} />
               </a>
             </div>
           </div>
@@ -122,14 +109,12 @@ export default function Work() {
           <div className="container">
             <div className="work-index-heading">
               <div>
-                <span className="section-label">Selected projects</span>
-                <h2 className="section-title serif">
-                  The <span className="title-muted">index.</span>
-                </h2>
+                <h2 className="section-title serif">Projects</h2>
               </div>
 
               <span className="section-counter">
-                {String(filteredProjects.length).padStart(2, "0")} PROJECTS
+                {filteredProjects.length}{" "}
+                {filteredProjects.length === 1 ? "project" : "projects"}
               </span>
             </div>
 
@@ -165,11 +150,10 @@ export default function Work() {
 
             <motion.div layout className="work-project-grid">
               <AnimatePresence mode="popLayout">
-                {filteredProjects.map((project, index) => (
+                {filteredProjects.map((project) => (
                   <ProjectCard
                     key={project.number}
                     project={project}
-                    index={index}
                   />
                 ))}
               </AnimatePresence>
@@ -177,7 +161,7 @@ export default function Work() {
 
             {filteredProjects.length === 0 && (
               <p className="work-empty">
-                Nothing in this category just yet. More work is taking shape.
+                Nothing here yet.
               </p>
             )}
           </div>
@@ -187,14 +171,13 @@ export default function Work() {
           <div className="container">
             <div className="section-heading">
               <div>
-                <span className="section-label">Earlier work</span>
                 <h2 className="section-title serif" id="work-archive-title">
-                  Where it <span className="title-muted">started.</span>
+                  Earlier work
                 </h2>
+                <p className="work-archive-intro">
+                  Smaller things from school and my first year of college.
+                </p>
               </div>
-              <span className="section-counter">
-                {String(archive.length).padStart(2, "0")} ENTRIES
-              </span>
             </div>
 
             <ul className="work-archive-list">

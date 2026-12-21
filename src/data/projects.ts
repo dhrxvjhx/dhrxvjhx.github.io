@@ -6,10 +6,12 @@
 // blocks a project actually has:
 //
 //   summary    Longer intro under the title (falls back to description)
+//   cover      { src, alt } real screenshot for the card; without it the
+//              card shows the CSS artwork (always the first gallery slide)
 //   links      [{ label, href }] — the first one is styled as primary
 //   facts      [{ label, value }] — "at a glance" row under the artwork
 //   gallery    [{ type: "image" | "video" | "embed", src, alt, caption, poster? }]
-//   caseStudy  [{ label, title, body?: string[], points?: (string | { title, text })[],
+//   caseStudy  [{ title, body?: string[], points?: (string | { title, text })[],
 //                 stats?: [{ value, label }] }]
 //   stack      [{ group, items: string[] }]
 //   note       Small print at the end (status, credits)
@@ -23,18 +25,23 @@ export const projects = [
     number: "01",
     featured: 2, // position in the homepage "Selected work" strip
     title: "ReValue",
-    category: "SOFTWARE ENGINEERING",
+    category: "Software engineering",
     discipline: "web-development",
     disciplines: ["web-development", "product-design"],
     year: "2026",
     description:
-      "A waste-to-rewards platform that connects households with recyclable waste to the agents who collect it.",
+      "A campus recycling app: students book a pickup, an agent weighs the waste at the door, and the student earns points for every verified kilogram.",
     summary:
-      "ReValue turns household recycling into a simple loop: log your waste, book a pickup, and earn points when an agent collects it. Built as a three-sided product for users, collection agents and admins.",
-    tags: ["React", "Firebase", "Product Design"],
+      "ReValue connects students who have recyclable waste with campus pickup agents. A student books a pickup, an agent collects and weighs it, and the student earns RePoints they can redeem for rewards. Admins assign the pickups and keep an eye on the whole thing.",
+    tags: ["React", "Firebase", "PWA"],
     tone: "sage",
     type: "product",
     href: "/work/1",
+
+    cover: {
+      src: "/projects/revalue/cover.webp",
+      alt: "ReValue landing page with the headline Your waste, revalued",
+    },
 
     links: [
       { label: "Visit live site", href: "https://re-value.vercel.app" },
@@ -43,95 +50,106 @@ export const projects = [
 
     facts: [
       { label: "Context", value: "SEPM course project, SRMIST" },
-      { label: "Platform", value: "Responsive web app" },
-      { label: "Roles served", value: "Users, agents, admins" },
+      { label: "Platform", value: "Installable web app" },
+      { label: "Accounts", value: "Students, agents, admins" },
       { label: "Status", value: "Live on Vercel" },
     ],
 
     gallery: [
       {
+        type: "embed",
+        src: "https://youtu.be/fAMK-AXu2qc",
+        caption: "Launch video",
+      },
+      {
         type: "image",
-        src: "/projects/revalue/overview.webp",
-        alt: "ReValue screens for pickups, history and earnings shown on several phones",
-        caption: "Product overview — user and agent screens",
+        src: "/projects/revalue/landing.webp",
+        alt: "ReValue landing page: book a recycling pickup on campus and turn every kilogram into rewards, with a three-step how it works section",
+        caption: "Landing page",
+      },
+      {
+        type: "image",
+        src: "/projects/revalue/dashboard.webp",
+        alt: "Student dashboard showing a 620 RePoints balance, level progress, the next pickup's timeline and recent activity",
+        caption: "Student dashboard",
+      },
+      {
+        type: "image",
+        src: "/projects/revalue/booking.webp",
+        alt: "Last step of booking a pickup: waste types and weights, time slot, address and an estimate of the points",
+        caption: "Booking, review step",
+      },
+      {
+        type: "image",
+        src: "/projects/revalue/agent.webp",
+        alt: "Agent screen for an assigned pickup with fields for the weighed amount of each material and a proof photo",
+        caption: "Agent weighing a pickup",
+      },
+      {
+        type: "image",
+        src: "/projects/revalue/admin.webp",
+        alt: "Admin overview with pickup counts by status, waste by material and the top agents and students",
+        caption: "Admin overview",
+      },
+      {
+        type: "image",
+        src: "/projects/revalue/phones.webp",
+        alt: "Student, agent and admin screens on phones",
+        caption: "On phones, in light and dark",
       },
     ],
 
     caseStudy: [
       {
-        label: "Context",
-        title: "Where it started.",
+        title: "Background",
         body: [
-          "ReValue was built as the Software Engineering and Project Management (SEPM) course project at SRMIST. It grew out of ReSourceful, an earlier recycling app concept built in Java and Firebase.",
-          "The goal was to make responsible disposal of household waste easier than throwing recyclables away, by pairing people who have waste with people who collect it, and giving them a reason to keep coming back.",
+          "ReValue started as my Software Engineering and Project Management (SEPM) course project at SRMIST, and grew out of ReSourceful, an earlier recycling app idea of mine built in Java and Firebase.",
+          "The rule the whole app is built around: points come from weight an agent has checked at the door, not from what a student says they have.",
         ],
       },
       {
-        label: "The product",
-        title: "Three roles, one loop.",
+        title: "One pickup, three people",
         body: [
-          "Each role gets its own set of screens behind role-gated routes, so users, agents and admins only ever see what they're allowed to act on.",
+          "Every pickup is a single record that moves from requested to assigned to completed. Students, agents and admins all work on that same record, each from their own screens.",
         ],
         points: [
           {
-            title: "Users",
-            text: "Submit waste with photos, pick a pickup slot, follow each pickup on a live timeline, and redeem points for rewards.",
+            title: "Students",
+            text: "Book a pickup in three steps (waste, time slot, review), follow it on a timeline, and redeem RePoints for rewards that arrive by email.",
           },
           {
             title: "Agents",
-            text: "See assigned pickups on a dashboard, along with their pickup history and an earnings breakdown.",
+            text: "See assigned pickups with the address, enter the weighed amount of each material, attach a proof photo and close the job. They earn ₹0.5 per point they verify.",
           },
           {
             title: "Admins",
-            text: "Monitor the platform through charts, manage pickups, and administer users and roles.",
+            text: "Assign waiting pickups to agents, see every pickup and its status, and work through a list of rewards waiting to be sent.",
           },
         ],
       },
       {
-        label: "Engagement",
-        title: "Making it worth coming back.",
+        title: "Keeping the points honest",
         body: [
-          "Points, levels and badges are driven by a single gamification config, so the reward rules live in one place instead of being scattered across screens.",
+          "A student earns 10 RePoints per verified kilogram. Because points are what people care about, they're also what needs the most protection.",
         ],
         points: [
-          "Ten levels, from Starter to Savior of Earth",
-          "Badges for pickup milestones and point thresholds",
-          "A leaderboard, reward history and in-app notifications with sound",
+          "Firestore security rules check the points awarded against the recorded weights, and guard rewards and pickup status",
+          "An agent's weight that is more than three times above or below the student's estimate gets flagged as a likely typo",
+          "The booking flow checks for common mistakes before a pickup is confirmed",
         ],
       },
       {
-        label: "Architecture",
-        title: "How it's built.",
+        title: "The redesign",
         body: [
-          "The frontend is a React 19 single-page app with nested, role-protected routes. Firebase handles authentication, data, images and server-side logic, with separate service modules for pickups, rewards, notifications and storage.",
-        ],
-        points: [
-          {
-            title: "Pickup lifecycle",
-            text: "Each pickup moves from pending to assigned to completed, and that status drives both the user's timeline and the agent's dashboard.",
-          },
-          {
-            title: "Access control",
-            text: "Protected routes check authentication; role-based routes and a role redirect send each account to the right part of the app.",
-          },
-          {
-            title: "Interface",
-            text: "A glassmorphism design system with dark mode, skeleton loaders and empty states.",
-          },
-        ],
-      },
-      {
-        label: "Challenges",
-        title: "What took the most work.",
-        body: [
-          "Across sprints, the hardest parts were hardening role-based access so each role was properly isolated, and migrating data onto Firestore without breaking the flows built on top of it.",
+          "In December 2026 I redesigned every screen around a new design system, with light and dark themes that follow the device. Levels, badges, a leaderboard and referral bonuses stayed, and the app only shows real data from Firestore: no made-up user counts or impact figures.",
+          "It's an installable PWA, pages load on demand to keep the first load small, and the points and formatting logic has unit tests.",
         ],
       },
     ],
 
     stack: [
-      { group: "Frontend", items: ["React 19", "Vite", "React Router 7", "Tailwind CSS", "Framer Motion", "Recharts"] },
-      { group: "Backend", items: ["Firebase Auth", "Firestore", "Firebase Storage", "Cloud Functions"] },
+      { group: "Frontend", items: ["React 19", "Vite 7", "React Router 7", "Tailwind CSS", "PWA"] },
+      { group: "Backend", items: ["Firebase Auth", "Firestore", "Cloudinary"] },
       { group: "Delivery", items: ["Vercel"] },
     ],
   },
@@ -139,7 +157,7 @@ export const projects = [
   {
     number: "02",
     title: "CloudGuard AI",
-    category: "CLOUD ENGINEERING",
+    category: "Cloud engineering",
     discipline: "web-development",
     disciplines: ["web-development"],
     year: "2026",
@@ -164,16 +182,15 @@ export const projects = [
 
     caseStudy: [
       {
-        label: "Context",
-        title: "Security as a product.",
+        title: "Background",
         body: [
           "CloudGuard AI was built for the Cloud Product and Platform Engineering course at SRMIST as a project-based learning deliverable, reviewed by faculty across several milestones.",
           "The brief was to design a cloud product the way a real SaaS team would: many organisations on one platform, each with its own users, policies and data.",
+          "The API is split into routes, controllers, services and Mongoose models, with endpoints for auth, tenants, policies, scans, findings and compliance reports.",
         ],
       },
       {
-        label: "The problem",
-        title: "Misconfigurations hide in plain sight.",
+        title: "What it looks for",
         body: [
           "Many cloud incidents start with a setting rather than an exploit: a storage bucket left public, an over-privileged user, a security group open to the internet. CloudGuard's policy rules target exactly these:",
         ],
@@ -185,8 +202,7 @@ export const projects = [
         ],
       },
       {
-        label: "How it works",
-        title: "Policies, scans, findings.",
+        title: "How a scan works",
         points: [
           {
             title: "Tenants and access",
@@ -200,19 +216,6 @@ export const projects = [
             title: "Compliance score",
             text: "Each tenant starts at 100. Findings deduct points weighted by severity (low 1, medium 3, high 7, critical 15), and results are broken down by severity, resource type and policy.",
           },
-        ],
-      },
-      {
-        label: "Architecture",
-        title: "A layered API.",
-        body: [
-          "The API is organised into routes, controllers, services and Mongoose models, so request handling, business rules and data access stay separate.",
-        ],
-        points: [
-          { title: "Auth", text: "Register, log in and fetch the current user, with bcrypt-hashed passwords and JWTs." },
-          { title: "Tenants and policies", text: "Create tenants, and create, list and delete policies per tenant." },
-          { title: "Scans and findings", text: "Run a scan, fetch scan results, and list or inspect individual findings." },
-          { title: "Compliance", text: "Summary score, current violations and scan history for each tenant." },
         ],
       },
     ],
@@ -230,7 +233,7 @@ export const projects = [
     number: "03",
     featured: 3, // position in the homepage "Selected work" strip
     title: "Wildfire Intelligence",
-    category: "GEO-SPATIAL RESEARCH",
+    category: "Geospatial research",
     discipline: "ai-research",
     disciplines: ["ai-research"],
     year: "2026",
@@ -252,16 +255,14 @@ export const projects = [
 
     caseStudy: [
       {
-        label: "The question",
-        title: "Fire doesn't spread on a blank map.",
+        title: "Why roads and buildings matter",
         body: [
           "Standard cellular automata wildfire models treat the landscape as uniform: fire moves from cell to cell based on terrain and a base probability. But at the edge of towns, roads can act as firebreaks and dense buildings change what is at stake.",
-          "This project asks how much that infrastructure changes the picture in a real Himalayan wildland–urban interface.",
+          "The project measures how much that infrastructure changes the picture in a real Himalayan wildland–urban interface.",
         ],
       },
       {
-        label: "Approach",
-        title: "Two new modifiers.",
+        title: "Two new terms in the spread rule",
         body: [
           "The core contribution is two infrastructure-aware indices added to the spread model:",
         ],
@@ -281,8 +282,7 @@ export const projects = [
         ],
       },
       {
-        label: "Data and pipeline",
-        title: "From elevation data to a simulation.",
+        title: "Data and pipeline",
         body: [
           "The model runs on a 563 × 655 grid at 30 m resolution (368,765 cells) in UTM Zone 44N, built from an SRTM elevation model and OpenStreetMap road and building data.",
         ],
@@ -295,8 +295,7 @@ export const projects = [
         ],
       },
       {
-        label: "Results",
-        title: "Infrastructure changes the outcome.",
+        title: "Results",
         body: [
           "Each scenario was run twice, with and without the infrastructure modifiers, so the effect of roads and buildings could be measured directly.",
         ],
@@ -307,8 +306,7 @@ export const projects = [
         ],
       },
       {
-        label: "Outcome",
-        title: "Taking it further.",
+        title: "The paper",
         body: [
           "A paper based on this work was submitted in July 2026 to the IIPMB AgriTech & Plantation 5.0 Conference in Bengaluru, under the Climate Change and Resilience track.",
         ],
@@ -326,7 +324,7 @@ export const projects = [
   {
     number: "04",
     title: "Fear Therapy",
-    category: "IMMERSIVE EXPERIENCE",
+    category: "Immersive experience",
     discipline: "immersive-experiments",
     disciplines: ["immersive-experiments"],
     year: "2025",
@@ -361,17 +359,15 @@ export const projects = [
 
     caseStudy: [
       {
-        label: "The idea",
-        title: "Exposure, with a safety net.",
+        title: "Why we built it",
         body: [
           "Exposure therapy works by facing a fear in small, controlled steps. VR makes those steps easy to stage, but a headset can't see how the person inside it is actually coping.",
-          "Fear Therapy closes that gap by reading the user's heart rate live and letting the experience respond to it.",
-          "It was built by a team of three between February and April 2025 for the Introduction to Metaverse course at SRMIST, as a digital-twin style link between a physical sensor and a virtual environment.",
+          "Fear Therapy reads the user's heart rate live and lets the experience respond to it.",
+          "Three of us built it between February and April 2025 for the Introduction to Metaverse course at SRMIST, as a digital-twin style link between a physical sensor and a virtual environment.",
         ],
       },
       {
-        label: "Scenarios",
-        title: "Three fears, one calm place.",
+        title: "The scenarios",
         points: [
           {
             title: "Heights",
@@ -392,8 +388,7 @@ export const projects = [
         ],
       },
       {
-        label: "How it works",
-        title: "From pulse to scene.",
+        title: "How the sensor talks to Unity",
         body: [
           "A MAX30102 pulse sensor on an ESP32 posts BPM readings to a small Express relay server. Unity polls that server every few seconds and compares the reading against two thresholds.",
         ],
@@ -409,12 +404,10 @@ export const projects = [
         ],
       },
       {
-        label: "Exhibition",
-        title: "In other people's hands.",
+        title: "At Twin Tech Expo",
         body: [
-          "The platform was user-tested and then exhibited at Twin Tech Expo, where more than 130 people tried it.",
+          "We user-tested it and then exhibited it at Twin Tech Expo, where more than 130 people tried it.",
         ],
-        stats: [{ value: "130+", label: "people tried it at Twin Tech Expo" }],
       },
     ],
 
@@ -432,7 +425,7 @@ export const projects = [
     number: "05",
     featured: 1, // position in the homepage "Selected work" strip
     title: "ClaimShield",
-    category: "PRODUCT ENGINEERING",
+    category: "Product engineering",
     discipline: "web-development",
     disciplines: ["web-development", "product-design"],
     year: "2026",
@@ -444,6 +437,11 @@ export const projects = [
     tone: "teal",
     type: "trigger",
     href: "/work/5",
+
+    cover: {
+      src: "/projects/claimshield/cls-engine.webp",
+      alt: "ClaimShield pitch slide showing a Contextual Legitimacy Score of 94 out of 100",
+    },
 
     links: [
       { label: "Try the demo", href: "https://guidewire-devtrails-zeta.vercel.app/" },
@@ -485,16 +483,14 @@ export const projects = [
 
     caseStudy: [
       {
-        label: "Context",
-        title: "Insurance without a claim form.",
+        title: "The idea",
         body: [
-          "ClaimShield was built for Guidewire DEVTrails 2026. I led the team, which reached the preliminary final round.",
-          "Delivery workers lose income whenever weather or outages stop them from riding, and traditional insurance asks them to prove that loss after the fact. ClaimShield removes the claim entirely: if a measurable trigger fires in their area, they are paid.",
+          "I led our team through Guidewire DEVTrails 2026, and we reached the preliminary final round.",
+          "Delivery workers lose income whenever weather or outages stop them from riding, and normal insurance asks them to prove that loss afterwards. We dropped the claim entirely: if a measurable trigger fires in their area, they get paid.",
         ],
       },
       {
-        label: "The product",
-        title: "Weekly cover, automatic payouts.",
+        title: "What workers get",
         body: [
           "Workers pick a weekly plan that matches how they are paid. Premiums are priced per pincode using local flood risk, so the same city can carry different prices in different neighbourhoods.",
         ],
@@ -507,8 +503,7 @@ export const projects = [
         ],
       },
       {
-        label: "Fraud detection",
-        title: "Trust, scored quietly.",
+        title: "Stopping fake claims",
         body: [
           "Automatic payouts invite abuse, such as faked GPS locations. Every payout runs through a Contextual Legitimacy Score that combines six signals, including account age, policy tenure, claim frequency, location consistency and clustering across many workers at once.",
         ],
@@ -519,8 +514,7 @@ export const projects = [
         ],
       },
       {
-        label: "Architecture",
-        title: "How it's built.",
+        title: "How it's built",
         body: [
           "A React frontend and an Express backend share Firebase for authentication and data. A scheduler checks every trigger every five minutes and collects weekly premiums; when a trigger fires, the backend finds affected workers, including those whose GPS places them in the zone, scores each payout and credits their wallet.",
         ],
@@ -545,7 +539,7 @@ export const projects = [
   {
     number: "06",
     title: "Snap Lenses",
-    category: "AUGMENTED REALITY",
+    category: "Augmented reality",
     discipline: "immersive-experiments",
     disciplines: ["immersive-experiments"],
     year: "2020",
@@ -576,7 +570,7 @@ export const projects = [
         type: "image",
         src: "/projects/snap-lenses/games-and-campaigns.webp",
         alt: "Snapcodes for four lenses: Which Riverdale, Gossip Girl Which, #ChooseToChallenge and Frame Your Pic",
-        caption: "Games and campaigns — scan a code with Snapchat to try it",
+        caption: "Games and campaigns. Scan a code with Snapchat to try it",
       },
       {
         type: "image",
@@ -594,16 +588,13 @@ export const projects = [
 
     caseStudy: [
       {
-        label: "Context",
-        title: "Where the immersive work started.",
+        title: "Background",
         body: [
-          "Long before the VR work, augmented reality started on a phone camera. From December 2020 to October 2024 I designed and published lenses for Snapchat in Lens Studio, along with filters for Instagram.",
-          "Lenses are a tight design brief: they have to read instantly on a small screen, react to a face or scene in real time, and be fun enough that people share what they captured.",
+          "From December 2020 to October 2024 I made and published lenses for Snapchat in Lens Studio, along with some filters for Instagram. It's how I first got into AR, years before the VR work.",
         ],
       },
       {
-        label: "The lenses",
-        title: "Four kinds of lens.",
+        title: "The lenses",
         points: [
           {
             title: "Face-tracked games",
@@ -621,14 +612,6 @@ export const projects = [
             title: "Camera filters",
             text: "Colour-graded looks for everyday captures: 2000s Aesthetic, Urban, Berlin, Lightleak I, Sassy, Moody Black, Orange N Teal, Chroma, Cherry and CC BW.",
           },
-        ],
-      },
-      {
-        label: "Craft",
-        title: "Small canvas, real time.",
-        body: [
-          "Every lens runs live on the camera feed, so each one balances how it looks against how smoothly it runs on a phone. The filters are mostly about colour: building a consistent grade that flatters faces and scenes in very different lighting.",
-          "The same instincts carried into Fear Therapy: designing for what a person sees in the moment, and responding to them in real time.",
         ],
       },
     ],

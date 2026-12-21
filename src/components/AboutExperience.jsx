@@ -4,40 +4,36 @@ import { Link } from "react-router-dom";
 
 const experience = [
   {
-    number: "01",
     organization: "Kotak 811",
     role: "Product Manager Intern",
-    type: "PROFESSIONAL",
-    period: "JAN — MAR 2026",
+    type: "Work",
+    period: "Jan – Mar 2026",
     description:
       "Worked across design, engineering, and QA on digital banking features and product requirements.",
   },
   {
-    number: "02",
     organization: "Cygnet",
     role: "Digital Transformation Intern",
-    type: "PROFESSIONAL",
-    period: "JUN — OCT 2025",
+    type: "Work",
+    period: "Jun – Oct 2025",
     description:
       "Built JPoxyMFG, a manufacturing management system that replaced paper records and spreadsheets for a polymers manufacturer.",
   },
   {
-    number: "03",
     organization: "Aaruush, SRM",
     role: "Joint Secretary",
-    type: "LEADERSHIP",
-    period: "2026 — PRESENT",
+    type: "Leadership",
+    period: "Apr 2026 – present",
     description:
-      "Helping coordinate teams, operations, and planning for SRM's annual technical festival.",
+      "Part of the organising core of SRM's national techno-management fest, leading outreach to 300+ colleges.",
   },
   {
-    number: "04",
     organization: "SRMMUN Society",
     role: "President",
-    type: "LEADERSHIP",
-    period: "2025 — 2026",
+    type: "Leadership",
+    period: "May 2025 – Jul 2026",
     description:
-      "Led the society's activities and helped organize its Model United Nations conference.",
+      "Led a 150-member organising committee to host a Model UN conference of 400+ attendees.",
   },
 ];
 
@@ -56,41 +52,31 @@ export default function AboutExperience() {
     >
       <div className="container about-experience-layout">
         <div className="profile-column">
-          <span className="section-label">About & experience</span>
-
-          <h2 className="profile-title serif">
-            Software is
-            <br />
-            <span>just the start.</span>
-          </h2>
+          <h2 className="profile-title serif">About me</h2>
 
           <div className="profile-copy">
             <p>
-              I'm a computer science student at SRM, also pursuing a
-              degree in Data Science from IIT Madras. I like building
-              things, understanding how they work, and exploring what
-              makes a technical idea useful in the real world.
+              I'm a computer science student at SRM, and I'm also doing a
+              BS in Data Science through IIT Madras.
             </p>
 
             <p>
-              My work has taken me across software engineering,
-              product management, AI, and geospatial research.
-              Outside the technical side, I've spent time leading
-              student communities and coordinating large-scale
-              events—experiences that have shaped how I approach
-              teams, decisions, and getting things done.
+              Most of my projects are full-stack web apps, but I've also
+              written a wildfire simulation that became a research paper,
+              built a VR app with a pulse sensor, and spent a few years
+              making Snapchat lenses. Earlier this year I interned as a
+              product manager at Kotak 811.
             </p>
 
             <p>
-              I'm interested in the space between making something
-              work and figuring out why it should exist, who it
-              serves, and what would make it better.
+              Outside of code, I was president of the SRMMUN Society and I
+              now help run outreach for Aaruush, SRM's techno-management fest.
             </p>
           </div>
 
           <div className="profile-interests">
             <span className="eyebrow">
-              AREAS I KEEP EXPLORING
+              Interested in
             </span>
 
             <div className="profile-interest-list">
@@ -103,22 +89,16 @@ export default function AboutExperience() {
 
         <div className="profile-experience">
           <div className="profile-experience-heading">
-            <span className="eyebrow">SELECTED ROLES / 04</span>
-            <span className="experience-heading-note">
-              Work & leadership
-            </span>
+            <span className="eyebrow">Work and leadership</span>
           </div>
 
           <div className="experience-card-grid">
             {experience.map((item) => (
               <article
                 className="experience-card"
-                key={item.number}
+                key={item.organization}
               >
                 <div className="experience-card-top">
-                  <span className="experience-card-number">
-                    {item.number}
-                  </span>
                   <span className="experience-card-type">
                     {item.type}
                   </span>
@@ -145,7 +125,7 @@ export default function AboutExperience() {
             to="/about"
             className="experience-more-link"
           >
-            <span>More about my experience</span>
+            <span>Full background</span>
             <ArrowUpRight size={17} />
           </Link>
         </div>

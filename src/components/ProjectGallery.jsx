@@ -254,9 +254,9 @@ export default function ProjectGallery({
         {items.length > 1 && (
         <div className="project-gallery-controls">
           <span className="project-gallery-counter" aria-live="polite">
-            {String(activeIndex + 1).padStart(2, "0")}
+            {activeIndex + 1}
             <span> / </span>
-            {String(items.length).padStart(2, "0")}
+            {items.length}
           </span>
 
           <button
@@ -327,9 +327,9 @@ export default function ProjectGallery({
 
             <figcaption className="project-gallery-caption">
               <span className="project-gallery-caption-index">
-                {String(index + 1).padStart(2, "0")}
+                {index + 1}
               </span>
-              <span>{item.caption || item.alt || `${projectTitle} — frame ${index + 1}`}</span>
+              <span>{item.caption || item.alt || `${projectTitle}, image ${index + 1}`}</span>
             </figcaption>
           </figure>
         ))}
@@ -368,9 +368,9 @@ export default function ProjectGallery({
           <div className="project-lightbox-inner">
             <div className="project-lightbox-bar">
               <span className="project-gallery-counter">
-                {String(lightboxPosition + 1).padStart(2, "0")}
+                {lightboxPosition + 1}
                 <span> / </span>
-                {String(imageIndexes.length).padStart(2, "0")}
+                {imageIndexes.length}
               </span>
 
               <div className="project-gallery-controls">

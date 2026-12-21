@@ -9,22 +9,10 @@ export function ProjectArtwork({ project }) {
       aria-label={`${project.title} abstract artwork`}
       role="img"
     >
-      <span className="artwork-index">
-        {project.number} / SELECTED WORK
-      </span>
-
       {project.type === "product" && (
         <div className="product-art">
-          <div className="product-topline">
-            <span>RESOURCE / REUSE</span>
-            <span>01—26</span>
-          </div>
           <div className="product-circle">
             <span className="product-symbol">↗</span>
-          </div>
-          <div className="product-bottomline">
-            <span>DESIGNED FOR BETTER SYSTEMS</span>
-            <span>01</span>
           </div>
         </div>
       )}
@@ -64,7 +52,6 @@ export function ProjectArtwork({ project }) {
           ].map(([x, y]) => (
             <i key={`${x}-${y}`} style={{ left: `${x}%`, top: `${y}%` }} />
           ))}
-          <span className="lens-label">FACE TRACKING / LIVE</span>
         </div>
       )}
 
@@ -83,7 +70,6 @@ export function ProjectArtwork({ project }) {
           <span className="trigger-threshold">
             <span>THRESHOLD 45</span>
           </span>
-          <span className="trigger-caption">TRIGGER → PAYOUT</span>
         </div>
       )}
 
@@ -92,16 +78,28 @@ export function ProjectArtwork({ project }) {
           <div className="immersive-shape shape-a" />
           <div className="immersive-shape shape-b" />
           <div className="immersive-shape shape-c" />
-          <span className="immersive-caption">
-            PERCEPTION / SPACE / SELF
-          </span>
         </div>
       )}
     </div>
   );
 }
 
-// The inside of a project card: artwork, meta, title, description, tags.
+// A real screenshot or still for the card, when the project has one.
+function ProjectCover({ project }) {
+  return (
+    <div className="work-cover">
+      <img
+        src={project.cover.src}
+        alt={project.cover.alt}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  );
+}
+
+// The inside of a project card: cover (or artwork), meta, title,
+// description, tags.
 // Shared by the Work page and the homepage's selected work.
 export function ProjectCardContent({ project, headingLevel = "h2" }) {
   const Heading = headingLevel;
@@ -113,7 +111,11 @@ export function ProjectCardContent({ project, headingLevel = "h2" }) {
         to={project.href || "/work"}
         aria-label={`Explore ${project.title}`}
       >
-        <ProjectArtwork project={project} />
+        {project.cover ? (
+          <ProjectCover project={project} />
+        ) : (
+          <ProjectArtwork project={project} />
+        )}
         <span className="work-project-open">
           <ArrowUpRight size={18} />
         </span>

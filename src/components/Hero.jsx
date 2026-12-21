@@ -5,31 +5,23 @@ import { Link } from "react-router-dom";
 export default function Hero() {
   return (
     <section className="hero container">
-      <div className="hero-topline animate-rise">
-        <span className="section-label">
-          Engineering, product, and the space between.
-        </span>
-        <span className="hero-location">CHENNAI, INDIA</span>
+      <div className="hero-topline">
+        <span className="hero-location">Chennai, India</span>
       </div>
 
       <div className="hero-main">
         <div className="hero-copy">
-          <p className="eyebrow animate-rise delay-1">
-            ENGINEERING × PRODUCT × EXPERIMENTS
+          <h1 className="hero-title">Dhruv Jha</h1>
+          <p className="hero-role serif">
+            Full-stack developer, final-year CS student at SRM
           </p>
 
-          <h1 className="hero-title animate-rise delay-1">
-            I like building
-            <br />
-            <span className="serif hero-italic">things that work.</span>
-          </h1>
-
-          <div className="hero-bottom animate-rise delay-2">
+          <div className="hero-bottom">
             <p className="hero-description">
-              From shipping software to exploring new interfaces, I work
-              across engineering, product, and interactive experiences.
-              I care about how things are built, why they matter, and
-              what makes them useful.
+              I build web apps end to end, from the database to the
+              interface. I've also spent three months as a product intern
+              at Kotak 811, written a wildfire simulation that became a
+              research paper, and made Snapchat AR lenses since 2020.
             </p>
 
             <Link to="/work" className="hero-cta">
@@ -42,7 +34,7 @@ export default function Hero() {
         </div>
 
         <div
-          className="hero-art animate-rise delay-2"
+          className="hero-art"
           aria-label="Abstract geometric artwork"
         >
           <div className="art-grid" />
@@ -58,12 +50,11 @@ export default function Hero() {
           <div className="art-coordinate coordinate-bottom">
             80°02.45' E
           </div>
-          <div className="art-index">FIG. 001 — IN PROGRESS</div>
         </div>
       </div>
 
-      <div className="hero-foot animate-rise delay-3">
-        <span className="eyebrow">BUILD · EXPLORE · ITERATE</span>
+      <div className="hero-foot">
+        <span className="eyebrow">Looking for full-stack and SWE roles</span>
 
         <a
           href="#work"
@@ -73,9 +64,9 @@ export default function Hero() {
           <ArrowDown size={15} />
         </a>
 
-        <span className="hero-foot-right">
-          SOFTWARE · PRODUCT · EXPERIENCE
-        </span>
+        <a className="hero-foot-right" href="#contact">
+          Get in touch
+        </a>
       </div>
     </section>
   );
