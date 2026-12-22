@@ -293,6 +293,77 @@ dd {
   font-weight: 700;
 }
 
+/* Brand: "dhruv jha" and "dhrxvjhx" swap with a short glitch */
+.brand-glitch {
+  position: relative;
+  display: inline-grid;
+}
+
+.brand-sizer,
+.brand-word {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+.brand-sizer {
+  visibility: hidden;
+}
+
+.brand-word {
+  position: relative;
+}
+
+.brand-word::before,
+.brand-word::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.is-glitching .brand-word {
+  animation: brand-jitter 420ms steps(2, end);
+}
+
+.is-glitching .brand-word::before {
+  opacity: 0.9;
+  color: #e5484d;
+  animation: brand-slice-a 420ms steps(1, end);
+}
+
+.is-glitching .brand-word::after {
+  opacity: 0.9;
+  color: #2f6bff;
+  animation: brand-slice-b 420ms steps(1, end);
+}
+
+@keyframes brand-jitter {
+  0% { transform: translate(0); }
+  25% { transform: translate(-1px, 1px); }
+  50% { transform: translate(2px, -1px) skewX(-6deg); }
+  75% { transform: translate(-2px, 0); }
+  100% { transform: translate(0); }
+}
+
+@keyframes brand-slice-a {
+  0% { clip-path: inset(10% 0 60% 0); transform: translate(-3px, 0); }
+  20% { clip-path: inset(55% 0 20% 0); transform: translate(3px, 0); }
+  40% { clip-path: inset(30% 0 45% 0); transform: translate(-2px, 0); }
+  60% { clip-path: inset(70% 0 5% 0); transform: translate(2px, 0); }
+  80% { clip-path: inset(5% 0 80% 0); transform: translate(-1px, 0); }
+  100% { clip-path: inset(0 0 100% 0); transform: none; }
+}
+
+@keyframes brand-slice-b {
+  0% { clip-path: inset(65% 0 10% 0); transform: translate(3px, 0); }
+  20% { clip-path: inset(15% 0 65% 0); transform: translate(-3px, 0); }
+  40% { clip-path: inset(45% 0 35% 0); transform: translate(2px, 0); }
+  60% { clip-path: inset(0 0 75% 0); transform: translate(-2px, 0); }
+  80% { clip-path: inset(80% 0 0 0); transform: translate(1px, 0); }
+  100% { clip-path: inset(0 0 100% 0); transform: none; }
+}
+
 /* ========================================
    FOOTER
 ======================================== */

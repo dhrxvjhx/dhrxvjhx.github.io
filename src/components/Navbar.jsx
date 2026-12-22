@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { site } from "../data/site.js";
+import BrandGlitch from "./BrandGlitch.jsx";
 
 const links = [
   { label: "Home", href: "/", type: "route" },
@@ -22,8 +23,8 @@ export default function Navbar() {
   return (
     <header className="navbar" id="top">
       <div className="container navbar-inner">
-        <Link className="brand" to="/" aria-label="Dhruv Jha, home">
-          dhruv jha
+        <Link className="brand" to="/" aria-label="Dhruv Jha (dhrxvjhx), home">
+          <BrandGlitch />
         </Link>
 
         <nav className="nav-pills" aria-label="Main navigation">
