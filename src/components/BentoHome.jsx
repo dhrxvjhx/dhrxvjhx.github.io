@@ -28,7 +28,8 @@ export default function BentoHome() {
 
           <div>
             <h1 className="bx-intro-title">
-              I build web apps, and the AR lenses people play with.
+              I build <em className="type-serif">web apps,</em> and the{" "}
+              <em className="type-serif">AR lenses</em> people play with.
             </h1>
             <p className="bx-intro-text">
               Final-year CS at SRMIST, product intern at Kotak 811 earlier
@@ -79,6 +80,38 @@ export default function BentoHome() {
             </p>
           </div>
         </Link>
+
+        {/* Proof numbers */}
+        <div className="bx-proof span-4">
+          <a className="tile tile-link bx-proof-tile" href={site.github} target="_blank" rel="noreferrer">
+            <span className="bx-proof-number">386</span>
+            <span className="bx-proof-label">
+              GitHub contributions
+              <span>in the last year ↗</span>
+            </span>
+          </a>
+          <Link className="tile tile-link bx-proof-tile" to="/certifications">
+            <span className="bx-proof-number">39</span>
+            <span className="bx-proof-label">
+              certificates and badges
+              <span>Oracle, Cisco, Google, AWS →</span>
+            </span>
+          </Link>
+          <Link className="tile tile-link bx-proof-tile" to="/work/6">
+            <span className="bx-proof-number">14</span>
+            <span className="bx-proof-label">
+              Snapchat lenses
+              <span>published, 2020 to 2024 →</span>
+            </span>
+          </Link>
+          <Link className="tile tile-link bx-proof-tile" to="/work#earlier-work">
+            <span className="bx-proof-number">2K+</span>
+            <span className="bx-proof-label">
+              VS Code installs
+              <span>for my One-Winter theme →</span>
+            </span>
+          </Link>
+        </div>
 
         {/* What I'm building now */}
         <NowBuilding className="span-4" />
@@ -136,7 +169,9 @@ export default function BentoHome() {
         <Link className="tile tile-link t-ink bx-stat" to="/work/3">
           <span className="tile-label">Wildfire Intelligence · Research</span>
           <div>
-            <p className="bx-stat-number is-words">Paper submitted</p>
+            <p className="bx-stat-number is-words">
+              Paper <em className="type-serif">submitted</em>
+            </p>
             <p className="bx-tile-text">July 2026 · fire spread in Nainital</p>
           </div>
         </Link>

@@ -16,6 +16,7 @@
   --sans: "Manrope", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
   --serif: Georgia, "Times New Roman", serif;
+  --display-serif: "Instrument Serif", Georgia, serif;
 
   font-family: var(--sans);
   color: var(--text);
@@ -1580,6 +1581,67 @@ dd {
 
 .work-now {
   margin-top: 16px;
+}
+
+/* Mixed type: a few words in an italic serif next to the heavy sans */
+.type-serif {
+  font-family: var(--display-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.1em;
+  letter-spacing: -0.01em;
+}
+
+/* Proof numbers under the hero */
+.bx-proof {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.bx-proof-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 22px 24px;
+  border-radius: 24px;
+}
+
+.bx-proof-number {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.bx-proof-label {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.bx-proof-label span {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+@media (max-width: 1000px) {
+  .bx-proof {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .bx-proof-tile {
+    padding: 20px;
+  }
+
+  .bx-proof-number {
+    font-size: 36px;
+  }
 }
 
 /* ========================================

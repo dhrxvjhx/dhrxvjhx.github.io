@@ -67,7 +67,10 @@ export default function Work() {
   useEffect(() => {
     if (location.hash) {
       requestAnimationFrame(() => {
-        document.getElementById("project-index")?.scrollIntoView({
+        const target =
+          document.getElementById(decodeURIComponent(location.hash.slice(1))) ??
+          document.getElementById("project-index");
+        target?.scrollIntoView({
           behavior: "smooth",
           block: "start",
         });

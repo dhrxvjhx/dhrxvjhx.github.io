@@ -6,7 +6,9 @@ export default function Footer() {
     <footer id="contact" className="footer">
       <div className="container">
         <div className="tile t-blue footer-tile">
-          <h2 className="footer-title">Hiring? Let's talk.</h2>
+          <h2 className="footer-title">
+            Hiring? <em className="type-serif">Let's talk.</em>
+          </h2>
 
           <div className="footer-links">
             <a href={`mailto:${site.email}`} className="footer-email">
