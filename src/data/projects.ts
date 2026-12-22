@@ -140,6 +140,16 @@ export const projects = [
           "It's an installable PWA, pages load on demand to keep the first load small, and the points and formatting logic has unit tests.",
         ],
       },
+      {
+        title: "What I'd change",
+        body: ["Looking back, four things I'd do differently:"],
+        points: [
+          "Work out points on the server. Firestore rules check the points, but the browser still writes them; a Cloud Function should do the sum so the client never touches points at all.",
+          "Ask for stronger proof of weight. The agent's typed weight is still taken on trust, so I'd check it against a photo of the scale reading or add random admin spot checks.",
+          "Send push notifications when a pickup is assigned or completed, so students don't have to keep opening the timeline.",
+          "Pilot it before polishing it: run it with one hostel block first and measure pickups and kilograms collected.",
+        ],
+      },
     ],
 
     stack: [
@@ -182,6 +192,42 @@ export const projects = [
         type: "embed",
         src: "https://youtu.be/R3eQ-d1XHyI",
         caption: "CloudGuard AI walkthrough",
+      },
+      {
+        type: "image",
+        src: "/projects/cloudguard/dashboard.webp",
+        alt: "Dashboard after a scan: compliance score, findings by severity and by resource type",
+        caption: "Dashboard",
+      },
+      {
+        type: "image",
+        src: "/projects/cloudguard/violations.webp",
+        alt: "Violations list sorted by AI risk score, with severity and policy for each resource",
+        caption: "Violations, sorted by AI risk",
+      },
+      {
+        type: "image",
+        src: "/projects/cloudguard/risk-heatmap.webp",
+        alt: "Risk heatmap of resource type against severity, with average AI risk per cell",
+        caption: "Risk heatmap",
+      },
+      {
+        type: "image",
+        src: "/projects/cloudguard/compliance.webp",
+        alt: "Compliance overview with severity breakdown and violations by policy",
+        caption: "Compliance overview",
+      },
+      {
+        type: "image",
+        src: "/projects/cloudguard/policies.webp",
+        alt: "Policy management table listing the five rule types and their severities",
+        caption: "Policies",
+      },
+      {
+        type: "image",
+        src: "/projects/cloudguard/login.webp",
+        alt: "CloudGuard AI sign-in page",
+        caption: "Sign-in",
       },
     ],
 

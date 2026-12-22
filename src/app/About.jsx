@@ -40,7 +40,7 @@ const leadership = [
   {
     organization: "SRMMUN Society",
     role: "President",
-    period: "May 2025 – Jul 2026",
+    period: "May 2025 – Apr 2026",
     detail:
       "Led a 150-member organising committee to host a Model UN conference of 400+ attendees, after previously heading Operations.",
   },
@@ -145,7 +145,7 @@ const certifications = [
     period: "Mar 2025",
   },
   {
-    name: "Snapchat Lenses Workshop",
+    name: "Snapchat Opinion Leader Workshop",
     issuer: "Aaruush, SRM",
     period: "Sep 2023",
   },

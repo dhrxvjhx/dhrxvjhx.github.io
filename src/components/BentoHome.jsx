@@ -13,9 +13,13 @@ export default function BentoHome() {
         {/* Introduction */}
         <section className="tile bx-intro span-2 row-2">
           <div className="bx-intro-who">
-            <span className="bx-avatar" aria-hidden="true">
-              DJ
-            </span>
+            <img
+              className="bx-avatar"
+              src="/dhruv.webp"
+              alt="Dhruv Jha"
+              width="56"
+              height="56"
+            />
             <div>
               <p className="bx-intro-name">Dhruv Jha</p>
               <p className="bx-intro-place">Chennai · from Ahmedabad</p>
@@ -157,7 +161,7 @@ export default function BentoHome() {
           <span className="tile-label">Outside of code</span>
           <p>
             <strong>SRMMUN</strong>
-            <span>President until July 2026: a 150-member committee, 400+ attendees</span>
+            <span>President until April 2026: a 150-member committee, 400+ attendees</span>
           </p>
           <p>
             <strong>Aaruush A'26</strong>
