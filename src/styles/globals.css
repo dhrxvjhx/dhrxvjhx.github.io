@@ -951,31 +951,42 @@ dd {
 }
 
 .gallery-media {
+  --gallery-w: min(100%, 900px, calc((100dvh - 220px) * 1.35));
+  --gallery-h: min(100%, 680px);
   position: relative;
   display: grid;
   flex: 1;
   min-width: 0;
   height: 100%;
+  min-height: 0;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
 }
 
+/* Every slide sits in the same box as the artwork, so nothing runs
+   over the thumbnails. */
 .gallery-media .project-gallery-image,
 .gallery-media .project-gallery-video {
-  max-width: 100%;
-  max-height: 100%;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: var(--gallery-w);
+  max-height: var(--gallery-h);
   border-radius: 14px;
   object-fit: contain;
 }
 
 .gallery-media .project-gallery-embed {
-  width: min(100%, calc((100dvh - 220px) * 16 / 9));
+  width: min(var(--gallery-w), calc(var(--gallery-h) * 16 / 9));
+  max-height: var(--gallery-h);
   aspect-ratio: 16 / 9;
   border: 0;
   border-radius: 14px;
 }
 
 .gallery-artwork {
-  width: min(100%, 900px, calc((100dvh - 220px) * 1.35));
+  width: var(--gallery-w);
+  max-height: var(--gallery-h);
   overflow: hidden;
   border-radius: 14px;
 }
