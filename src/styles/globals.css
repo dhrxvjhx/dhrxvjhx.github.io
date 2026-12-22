@@ -2592,3 +2592,65 @@ dd {
   transform: rotate(2deg);
 }
 
+/* Navbar and footer on phones: one tidy row of nav pills, footer links on a grid */
+@media (max-width: 600px) {
+  .navbar {
+    padding: 16px 0 12px;
+  }
+
+  .navbar-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .brand {
+    align-self: center;
+  }
+
+  .nav-pills {
+    flex-wrap: nowrap;
+    gap: 2px;
+    padding: 4px;
+  }
+
+  .nav-pills a {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 6px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .footer {
+    padding: 12px 0 24px;
+  }
+
+  .footer-tile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 26px 24px;
+  }
+
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 0 20px;
+  }
+
+  .footer-email {
+    grid-column: 1 / -1;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-links a {
+    min-height: 40px;
+  }
+
+  .footer-bottom {
+    padding: 14px 4px 0;
+  }
+}
