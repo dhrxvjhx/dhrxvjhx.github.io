@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { site } from "../data/site.js";
+import NowBuilding from "./NowBuilding.jsx";
 import HeroArt from "./HeroArt.jsx";
 
 // The homepage: one grid of tiles. Every number here is verified;
@@ -75,6 +76,9 @@ export default function BentoHome() {
           </div>
         </Link>
 
+        {/* What I'm building now */}
+        <NowBuilding className="span-4" />
+
         {/* ClaimShield */}
         <Link className="tile tile-link t-navy bx-claimshield span-2" to="/work/5">
           <div>
@@ -135,10 +139,10 @@ export default function BentoHome() {
 
         {/* CloudGuard */}
         <Link className="tile tile-link bx-note" to="/work/2">
-          <span className="tile-label">CloudGuard AI · Backend</span>
+          <span className="tile-label">CloudGuard AI · Full stack + ML</span>
           <p>
-            A multi-tenant API that scans cloud resources against security
-            policies.
+            Finds cloud misconfigurations and ranks them with an Isolation
+            Forest risk model.
           </p>
         </Link>
 

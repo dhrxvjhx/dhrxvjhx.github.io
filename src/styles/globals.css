@@ -1445,6 +1445,63 @@ dd {
   color: var(--text);
 }
 
+/* Now building (Dekhliya) */
+.bx-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+  background: #ffe2d4;
+  --muted: #6b3a22;
+}
+
+.bx-now-main {
+  max-width: 620px;
+}
+
+.bx-now .bx-tile-title {
+  margin-top: 8px;
+}
+
+.bx-now .bx-tile-text {
+  margin-top: 8px;
+}
+
+.bx-now-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.bx-now .bx-chips span {
+  background: rgb(255 255 255 / 70%);
+}
+
+.bx-now-status {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bx-now-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.work-now {
+  margin-top: 16px;
+}
+
 /* ========================================
    CERTIFICATIONS
 ======================================== */

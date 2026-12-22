@@ -152,76 +152,107 @@ export const projects = [
   {
     number: "02",
     title: "CloudGuard AI",
-    category: "Cloud engineering",
+    category: "Cloud security",
     discipline: "web-development",
-    disciplines: ["web-development"],
+    disciplines: ["web-development", "ai-research"],
     year: "2026",
     description:
-      "A multi-tenant cloud security posture API that checks cloud resources against security policies and scores compliance.",
+      "Scans cloud resources against each organisation's security policies, records every violation, and scores each one from 0 to 10 with an anomaly-detection model so the most dangerous misconfigurations come up first.",
     summary:
-      "CloudGuard AI is a multi-tenant cloud security posture management (CSPM) platform. Organisations define security policies, run scans over their cloud resources, and get findings and a compliance score back.",
-    tags: ["TypeScript", "Node.js", "MongoDB"],
+      "A multi-tenant cloud security posture management (CSPM) platform that finds cloud misconfigurations and ranks them with an Isolation Forest risk engine.",
+    tags: ["TypeScript", "FastAPI", "scikit-learn"],
     tone: "blue",
     type: "systems",
     href: "/work/2",
 
     links: [
+      { label: "Try the demo", href: "https://cloudguard-frontend-in6d.onrender.com" },
       { label: "View source", href: "https://github.com/dhrxvjhx/cloudguard-ai" },
     ],
 
     facts: [
       { label: "Context", value: "Cloud Product & Platform Engineering, SRMIST" },
-      { label: "Scope", value: "Backend API" },
-      { label: "Stack", value: "Express + TypeScript on MongoDB" },
+      { label: "Services", value: "Dashboard, API, risk engine" },
+      { label: "Risk model", value: "Isolation Forest" },
+      { label: "Status", value: "Live on Render, Dec 2026" },
+    ],
+
+    gallery: [
+      {
+        type: "embed",
+        src: "https://youtu.be/R3eQ-d1XHyI",
+        caption: "CloudGuard AI walkthrough",
+      },
     ],
 
     caseStudy: [
       {
         title: "Background",
         body: [
-          "CloudGuard AI was built for the Cloud Product and Platform Engineering course at SRMIST as a project-based learning deliverable, reviewed by faculty across several milestones.",
-          "The brief was to design a cloud product the way a real SaaS team would: many organisations on one platform, each with its own users, policies and data.",
-          "The API is split into routes, controllers, services and Mongoose models, with endpoints for auth, tenants, policies, scans, findings and compliance reports.",
+          "Rule-based cloud scanners report a public S3 bucket and a minor misconfiguration with the same urgency. CloudGuard AI adds a second layer that scores every violation, so the most dangerous ones come up first.",
+          "I built it for the Cloud Product and Platform Engineering course at SRMIST, and finished and deployed it in December 2026. Each organisation on the platform is a fully isolated tenant with its own users, policies and data.",
+        ],
+      },
+      {
+        title: "Three services",
+        points: [
+          {
+            title: "Dashboard",
+            text: "React and Vite, with a compliance overview, a violations list you can sort by AI risk and rescore on demand, a risk heatmap of resource type against severity, and policy management.",
+          },
+          {
+            title: "API",
+            text: "Express and TypeScript on MongoDB Atlas. Every record and query is scoped by tenant, JWT auth has admin and member roles, and middleware logs logins, policy changes, scans and risk analysis.",
+          },
+          {
+            title: "Risk engine",
+            text: "A Python FastAPI service running scikit-learn's Isolation Forest, with a bulk endpoint that scores a whole scan's violations at once.",
+          },
         ],
       },
       {
         title: "What it looks for",
         body: [
-          "Many cloud incidents start with a setting rather than an exploit: a storage bucket left public, an over-privileged user, a security group open to the internet. CloudGuard's policy rules target exactly these:",
+          "The policy engine covers five rule types, and each tenant gets a compliance score from 0 to 100, weighted by severity:",
         ],
         points: [
           "Public S3 buckets",
-          "Admin-level IAM users and users without MFA",
-          "Open security groups",
+          "IAM users with admin rights",
+          "Users without MFA",
+          "Security groups open to the internet",
           "Publicly reachable RDS databases",
         ],
       },
       {
-        title: "How a scan works",
-        points: [
-          {
-            title: "Tenants and access",
-            text: "Each organisation is a tenant with its own users. JWT authentication protects every route, and only admins can create or delete policies and start scans.",
-          },
-          {
-            title: "Scanning",
-            text: "A scan matches each cloud resource to the policy rules that apply to its type and records every violation as a finding with a severity. For now, scans run against a simulated AWS resource inventory rather than a live account.",
-          },
-          {
-            title: "Compliance score",
-            text: "Each tenant starts at 100. Findings deduct points weighted by severity (low 1, medium 3, high 7, critical 15), and results are broken down by severity, resource type and policy.",
-          },
+        title: "Scoring the risk",
+        body: [
+          "Every violation becomes a feature vector: resource type, severity, violation count, public exposure, encryption, MFA and resource age. The Isolation Forest is trained on synthetic healthy configurations, so anything unusual stands out.",
+          "The final score blends 40% anomaly score with 60% rule-based weights, and it is worked out automatically after every scan.",
+        ],
+        stats: [
+          { value: "7", label: "features per violation" },
+          { value: "200", label: "trees in the forest" },
+          { value: "0–10", label: "risk score" },
+        ],
+      },
+      {
+        title: "Built to keep running",
+        body: [
+          "If the risk engine is down, scans still finish and the violations are rescored in the background once it is back.",
+          "Each service has its own Dockerfile, the whole stack runs with docker-compose, and a Render Blueprint deploys all three.",
         ],
       },
     ],
 
     stack: [
-      { group: "Backend", items: ["Node.js", "Express", "TypeScript"] },
-      { group: "Data", items: ["MongoDB", "Mongoose"] },
-      { group: "Security", items: ["JWT", "bcrypt", "Role-based access"] },
+      { group: "Frontend", items: ["React 19", "Vite", "Tailwind CSS", "Recharts"] },
+      { group: "Backend", items: ["Node.js", "Express", "TypeScript", "JWT"] },
+      { group: "Data", items: ["MongoDB Atlas", "Mongoose"] },
+      { group: "Risk engine", items: ["Python", "FastAPI", "scikit-learn", "NumPy"] },
+      { group: "Delivery", items: ["Docker", "Render"] },
     ],
 
-    note: "This page covers the backend API in the public repository.",
+    note: "Scans run against built-in mock AWS resources, not a live cloud account, and the model is trained on synthetic data.",
   },
 
   {

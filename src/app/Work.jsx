@@ -6,6 +6,7 @@ import { projects } from "../data/projects";
 import { ProjectCardContent } from "../components/ProjectCard.jsx";
 import { archive } from "../data/archive.js";
 import useDocumentTitle from "../hooks/useDocumentTitle.js";
+import NowBuilding from "../components/NowBuilding.jsx";
 import { pages } from "../data/pages.js";
 
 const filters = [
@@ -103,6 +104,10 @@ export default function Work() {
               </a>
             </div>
           </div>
+        </section>
+
+        <section className="work-now container">
+          <NowBuilding />
         </section>
 
         <section className="work-index" id="project-index">
